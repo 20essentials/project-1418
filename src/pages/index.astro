@@ -9,8 +9,8 @@ const entries = [
     category: 'Scroll-driven 3D reel',
     description:
       'Curved WebGL project reel controlled by scroll, drag and keyboard on a warm paper stage.',
-    cover: baseUrl('/assets/portfolio-coil/forme-cover.jpeg').toString(),
-    link: '/portfolio-coil'
+    cover: baseUrl('/assets/portfolio-coil/cover-desktop.jpg').toString(),
+    link: baseUrl('/portfolio-coil')
   },
   {
     id: 'wedding-coil',
@@ -18,8 +18,8 @@ const entries = [
     category: 'Scroll-driven 3D reel',
     description:
       'Otto storie di matrimonio in un reel WebGL curvo, scandito dallo scroll e dalle immagini del portfolio di Stefano Lunardi.',
-    cover: baseUrl('/assets/wedding-coil/villa-tramonto.jpeg').toString(),
-    link: '/wedding-coil'
+    cover: baseUrl('/assets/wedding-coil/cover-desktop.jpg').toString(),
+    link: baseUrl('/wedding-coil')
   },
   {
     id: 'hinge',
@@ -27,127 +27,554 @@ const entries = [
     category: 'Folding 3D portfolio wall',
     description:
       'Twelve mechanical tiles that break apart in a diagonal cascade to reveal the next project cover.',
-    cover: 'https://thepromptsfactory.com/assets/portfolio-coil/forme-cover.webp',
-    link: '/hinge'
+    cover: baseUrl('/assets/hinge/cover-desktop.jpg').toString(),
+    link: baseUrl('/hinge')
   }
 ];
 ---
 
 <Layout title='Catalog'>
+  <Fragment slot='head'>
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      rel='stylesheet'
+      href='https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap'
+    />
+  </Fragment>
+
   <main class='catalog'>
     <header class='catalog-head'>
-      <h1>Prompt results</h1>
-      <p>Interactive builds recreated from thepromptsfactory submissions.</p>
+      <p class='catalog-eyebrow'>
+        <span class='catalog-dot' aria-hidden='true'></span>
+        Prompt results
+        <span class='catalog-count'>/ {entries.length} builds</span>
+      </p>
+      <h1 class='catalog-title'>
+        Interactive<br /><span class='catalog-title-muted'>experiments.</span>
+      </h1>
+      <div class='catalog-meta'>
+        <p>Recreations from thepromptsfactory submissions, built for the browser.</p>
+        <span>Scroll to explore</span>
+      </div>
     </header>
+
     <ul class='catalog-grid'>
       {
-        entries.map((entry) => (
-          <li>
-            <a class='catalog-card' href={entry.link}>
-              <img src={entry.cover} alt={`${entry.title} cover`} loading='lazy' />
-              <span class='catalog-card-body'>
+        entries.map((entry, index) => (
+          <li class={`catalog-item catalog-item-${index + 1}`} style={`--delay: ${index * 110}ms`}>
+            <a class='spotlight-card' href={entry.link} data-spotlight>
+              <div class='spotlight-card-media'>
+                <img
+                  src={entry.cover}
+                  alt={`${entry.title} desktop preview`}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+                <span class='spotlight-card-index'>{String(index + 1).padStart(2, '0')}</span>
+                <span class='spotlight-card-arrow' aria-hidden='true'>
+                  <svg viewBox='0 0 24 24' width='18' height='18' fill='none'>
+                    <path
+                      d='M7 17L17 7M17 7H8M17 7V16'
+                      stroke='currentColor'
+                      stroke-width='1.6'
+                      stroke-linecap='round'
+                      stroke-linejoin='round'
+                    />
+                  </svg>
+                </span>
+              </div>
+              <div class='spotlight-card-body'>
+                <span class='spotlight-card-cat'>{entry.category}</span>
                 <h2>{entry.title}</h2>
-                <p class='catalog-card-cat'>{entry.category}</p>
-                <p class='catalog-card-desc'>{entry.description}</p>
-              </span>
+                <p>{entry.description}</p>
+                <span class='spotlight-card-cta'>
+                  View build
+                  <svg viewBox='0 0 24 24' width='14' height='14' fill='none' aria-hidden='true'>
+                    <path
+                      d='M5 12h14M13 6l6 6-6 6'
+                      stroke='currentColor'
+                      stroke-width='1.6'
+                      stroke-linecap='round'
+                      stroke-linejoin='round'
+                    />
+                  </svg>
+                </span>
+              </div>
             </a>
           </li>
         ))
       }
     </ul>
+
+    <footer class='catalog-foot'>
+      <span>© 2026 Prompt Results</span>
+      <span>Built for motion</span>
+    </footer>
   </main>
 </Layout>
 
+<script>
+  const cards = document.querySelectorAll('[data-spotlight]');
+
+  const updateSpotlight = (event) => {
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', updateSpotlight);
+  });
+</script>
+
 <style>
   .catalog {
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
-    background-color: #f3ede2;
-    padding: 4.5rem 1.5rem 6rem;
+    overflow: hidden;
+    padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem) 3rem;
+    background: #070708;
+    color: #f4f4f5;
+    font-family: 'Geist', var(--font-inter), sans-serif;
+  }
+
+  .catalog::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(900px 520px at 14% -8%, rgba(124, 148, 255, 0.14), transparent 62%),
+      radial-gradient(760px 520px at 92% 16%, rgba(255, 176, 118, 0.09), transparent 62%),
+      radial-gradient(900px 640px at 50% 112%, rgba(168, 126, 255, 0.08), transparent 64%);
+    pointer-events: none;
+  }
+
+  .catalog::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at 50% 24%, #000 0%, transparent 76%);
+    pointer-events: none;
   }
 
   .catalog-head {
-    max-width: 72rem;
-    margin: 0 auto 3rem;
+    max-width: 1180px;
+    margin: 0 auto 0;
   }
 
-  .catalog-head h1 {
-    font-family: var(--font-fraunces), serif;
-    font-size: clamp(2.6rem, 6vw, 5rem);
-    letter-spacing: -0.04em;
-    font-weight: 540;
-    color: #16110b;
-    line-height: 1;
+  .catalog-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
   }
 
-  .catalog-head p {
-    font-family: var(--font-inter), sans-serif;
+  .catalog-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a3e635;
+    box-shadow: 0 0 12px rgba(163, 230, 53, 0.8);
+  }
+
+  .catalog-count {
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .catalog-title {
+    margin-top: 1.75rem;
+    font-family: 'Geist', sans-serif;
+    font-size: clamp(3rem, 7.5vw, 6.6rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    color: #fafafa;
+  }
+
+  .catalog-title-muted {
+    color: rgba(255, 255, 255, 0.36);
+    font-weight: 400;
+  }
+
+  .catalog-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .catalog-meta p {
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.54);
     font-size: 0.95rem;
-    color: rgba(46, 38, 28, 0.7);
-    margin-top: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .catalog-meta span {
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.38);
+    white-space: nowrap;
   }
 
   .catalog-grid {
-    list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1.5rem;
-    max-width: 72rem;
-    margin: 0 auto;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 1.75rem);
+    row-gap: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: start;
+    max-width: 1180px;
+    margin: 3.5rem auto 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .catalog-card {
-    display: block;
-    background: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(46, 38, 28, 0.12);
-    border-radius: 12px;
+  .catalog-item-1 {
+    grid-column: 1 / span 7;
+  }
+
+  .catalog-item-2 {
+    grid-column: 8 / span 5;
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .catalog-item-3 {
+    grid-column: 5 / span 7;
+  }
+
+  .spotlight-card {
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    background:
+      radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 46%),
+      rgba(255, 255, 255, 0.02);
     color: inherit;
     text-decoration: none;
     transition:
-      transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1),
-      box-shadow 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.4s ease,
+      box-shadow 0.5s ease;
   }
 
-  .catalog-card:hover,
-  .catalog-card:focus-visible {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 30px rgba(46, 38, 28, 0.12);
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(
+      320px circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.6),
+      rgba(255, 255, 255, 0.08) 44%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
   }
 
-  .catalog-card img {
+  .spotlight-card:hover,
+  .spotlight-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 28px 64px -24px rgba(0, 0, 0, 0.85),
+      0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  .spotlight-card:hover::before,
+  .spotlight-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  .spotlight-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #111113;
+  }
+
+  .spotlight-card-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 38%, rgba(7, 7, 8, 0.5) 100%);
+    pointer-events: none;
+  }
+
+  .spotlight-card-media img {
     display: block;
     width: 100%;
-    aspect-ratio: 1200 / 796;
+    height: 100%;
     object-fit: cover;
+    filter: saturate(0.92) contrast(1.02);
+    transition:
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 0.5s ease;
   }
 
-  .catalog-card-body {
-    display: block;
-    padding: 0.9rem 1rem 1.1rem;
+  .spotlight-card:hover .spotlight-card-media img {
+    transform: scale(1.045);
+    filter: saturate(1) contrast(1.03);
   }
 
-  .catalog-card-body h2 {
-    font-family: var(--font-fraunces), serif;
-    font-size: 1.15rem;
-    font-weight: 560;
-    letter-spacing: -0.01em;
-    color: #16110b;
+  .spotlight-card-index {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(7, 7, 8, 0.5);
+    backdrop-filter: blur(12px);
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.85);
   }
 
-  .catalog-card-cat {
-    font-family: var(--font-inter), sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+  .spotlight-card-arrow {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(7, 7, 8, 0.45);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    transition:
+      background 0.35s ease,
+      color 0.35s ease,
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .spotlight-card-arrow svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .spotlight-card:hover .spotlight-card-arrow,
+  .spotlight-card:focus-visible .spotlight-card-arrow {
+    background: #fafafa;
+    color: #09090b;
+    transform: translate(2px, -2px);
+  }
+
+  .spotlight-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.4rem 1.5rem 1.6rem;
+  }
+
+  .spotlight-card-cat {
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgba(38, 30, 20, 0.55);
-    margin-top: 0.35rem;
+    color: rgba(255, 255, 255, 0.42);
   }
 
-  .catalog-card-desc {
-    font-family: var(--font-inter), sans-serif;
-    font-size: 0.85rem;
-    line-height: 1.45;
-    color: rgba(46, 38, 28, 0.75);
+  .spotlight-card-body h2 {
+    font-family: 'Geist', sans-serif;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: #fafafa;
+  }
+
+  .spotlight-card-body p {
+    max-width: 46ch;
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .spotlight-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-top: 0.5rem;
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    transition:
+      color 0.3s ease,
+      gap 0.3s ease;
+  }
+
+  .spotlight-card:hover .spotlight-card-cta {
+    gap: 0.8rem;
+    color: #fff;
+  }
+
+  .catalog-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1180px;
+    margin: 5rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: 'Geist Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  @keyframes catalog-rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .catalog-head > * {
+    animation: catalog-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .catalog-title {
+    animation-delay: 0.06s;
+  }
+
+  .catalog-meta {
+    animation-delay: 0.14s;
+  }
+
+  .catalog-grid > li {
+    animation: catalog-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  @media (max-width: 900px) {
+    .catalog-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .catalog-item-1,
+    .catalog-item-2,
+    .catalog-item-3 {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .catalog-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .catalog {
+      padding-top: 3.5rem;
+    }
+
+    .spotlight-card-body {
+      padding: 1.1rem 1.1rem 1.3rem;
+    }
+
+    .catalog-foot {
+      flex-direction: column;
+      margin-top: 3.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .catalog-head > *,
+    .catalog-grid > li {
+      animation: none;
+    }
+
+    .spotlight-card,
+    .spotlight-card-media img,
+    .spotlight-card-arrow,
+    .spotlight-card-cta {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  ::view-transition-old(root) {
+    animation: catalog-vt-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: catalog-vt-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes catalog-vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.99);
+    }
+  }
+
+  @keyframes catalog-vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+    }
   }
 </style>

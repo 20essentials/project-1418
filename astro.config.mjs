@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import react from '@astrojs/react';
+import { coversPlugin } from './scripts/covers-plugin.mjs';
+import { previewShot } from './scripts/preview-shot.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,5 +35,8 @@ export default defineConfig({
     ? 'http://localhost:4321/'
     : 'https://20essentials.github.io/project-1418/',
 
-  integrations: [react()]
+  integrations: [react(), previewShot()],
+  vite: {
+    plugins: [coversPlugin()]
+  }
 });
