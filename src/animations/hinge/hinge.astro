@@ -1,0 +1,395 @@
+---
+import type { HingeProject } from './engine';
+
+const projects: HingeProject[] = [
+  {
+    name: 'FORME',
+    category: 'Architecture',
+    description:
+      'Concrete volumes shaped by Mediterranean light, a house that balances mass and openness.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/forme-cover.webp',
+    link: '#'
+  },
+  {
+    name: 'TIDAL',
+    category: 'Travel',
+    description:
+      'Slow-travel itineraries mapped along the Atlantic coastline between harbors and dunes.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/tidal-cover.webp',
+    link: '#'
+  },
+  {
+    name: 'INDEX',
+    category: 'Creative studio',
+    description:
+      'An experimental studio practice splicing typography, code and analog print.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/index-cover.webp',
+    link: '#'
+  },
+  {
+    name: 'MORPH',
+    category: 'Product design',
+    description:
+      'Modular everyday objects engineered from recycled polymers and quiet mechanics.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/morph-cover.webp',
+    link: '#'
+  },
+  {
+    name: 'MAISON',
+    category: 'Interiors',
+    description:
+      'Restored 1930s apartments composed around oak, travertine and soft daylight.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/maison-cover.webp',
+    link: '#'
+  },
+  {
+    name: 'VERDANT',
+    category: 'Hospitality',
+    description:
+      'A greenhouse restaurant and hotel where seasonal menus meet living architecture.',
+    image: 'https://thepromptsfactory.com/assets/portfolio-coil/verdant-cover.webp',
+    link: '#'
+  }
+];
+---
+
+<section
+  class='hinge'
+  data-hinge
+  role='region'
+  aria-label='HINGE interactive folding portfolio wall'
+  tabindex='0'
+>
+  <div class='hinge-glow' aria-hidden='true'></div>
+  <h1 class='hinge-headline'>HINGE</h1>
+  <canvas class='hinge-canvas' data-hinge-canvas role='img' aria-label=''></canvas>
+  <p class='hinge-hint' data-hinge-hint>Scroll or drag the wall to flip projects</p>
+  <div class='hinge-fallback' data-hinge-fallback hidden>
+    <figure>
+      <img
+        class='hinge-fallback-img'
+        data-hinge-fallback-img
+        alt='Selected project cover'
+      />
+      <figcaption class='hinge-fallback-name' data-hinge-fallback-name></figcaption>
+    </figure>
+    <p class='hinge-fallback-note'>
+      Interactive 3D preview unavailable. Use the previous and next controls below
+      to browse projects.
+    </p>
+  </div>
+  <div class='hinge-hud'>
+    <div class='hinge-status'>
+      <span class='hinge-name' data-hinge-name></span>
+      <span class='hinge-counter' data-hinge-counter aria-hidden='true'></span>
+    </div>
+    <div class='hinge-btns'>
+      <button class='hinge-btn' type='button' data-hinge-prev aria-label='Previous project'>
+        <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'>
+          <path
+            d='M15 5l-7 7 7 7'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='1.8'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+          ></path>
+        </svg>
+      </button>
+      <button class='hinge-btn' type='button' data-hinge-next aria-label='Next project'>
+        <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'>
+          <path
+            d='M9 5l7 7-7 7'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='1.8'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+          ></path>
+        </svg>
+      </button>
+      <button
+        class='hinge-btn hinge-btn-play'
+        type='button'
+        data-hinge-play
+        aria-label='Pause animation'
+        aria-pressed='false'
+      >
+        <span class='hinge-icon-pause' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' width='18' height='18'>
+            <rect x='6.5' y='5' width='3.6' height='14' rx='1.1' fill='currentColor'></rect>
+            <rect x='13.9' y='5' width='3.6' height='14' rx='1.1' fill='currentColor'></rect>
+          </svg>
+        </span>
+        <span class='hinge-icon-play' aria-hidden='true'>
+          <svg viewBox='0 0 24 24' width='18' height='18'>
+            <path d='M8 5l11 7-11 7z' fill='currentColor'></path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class='hinge-live' data-hinge-live aria-live='polite'></p>
+  <script type='application/json' data-hinge-projects set:html={JSON.stringify(projects)} />
+</section>
+
+<style>
+  .hinge {
+    position: relative;
+    min-height: 100vh;
+    background-color: #202b27;
+    color: #f2efe4;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .hinge:focus-visible {
+    outline: 2px solid rgba(242, 239, 228, 0.45);
+    outline-offset: -2px;
+  }
+
+  .hinge-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 640px at 22% 8%, rgba(255, 246, 223, 0.09), transparent 70%),
+      radial-gradient(1400px 900px at 80% 92%, rgba(23, 43, 35, 0.55), transparent 72%);
+  }
+
+  .hinge-headline {
+    position: absolute;
+    top: 2.4rem;
+    left: 2.6rem;
+    z-index: 4;
+    margin: 0;
+    pointer-events: none;
+    font-family: var(--font-fraunces), serif;
+    font-weight: 540;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: 0.24em;
+    color: rgba(242, 239, 228, 0.92);
+  }
+
+  .hinge-headline::after {
+    content: '';
+    display: block;
+    width: 4.4rem;
+    height: 2px;
+    margin-top: 0.9rem;
+    background: rgba(201, 161, 94, 0.65);
+  }
+
+  .hinge-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .hinge[data-hinge-grabbing] .hinge-canvas {
+    cursor: grabbing;
+  }
+
+  .hinge-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7.4rem;
+    z-index: 3;
+    margin: 0;
+    text-align: center;
+    pointer-events: none;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: rgba(242, 239, 228, 0.45);
+  }
+
+  .hinge-fallback {
+    position: absolute;
+    inset: 5.5rem 1.5rem 8rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+
+  .hinge-fallback[hidden] {
+    display: none;
+  }
+
+  .hinge-fallback figure {
+    margin: 0;
+    max-width: min(46rem, 100%);
+  }
+
+  .hinge-fallback-img {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 1px solid rgba(242, 239, 228, 0.14);
+    border-radius: 14px;
+    background: #17211e;
+  }
+
+  .hinge-fallback-name {
+    margin-top: 0.9rem;
+    font-family: var(--font-fraunces), serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hinge-fallback-note {
+    margin-top: 0.5rem;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.8rem;
+    color: rgba(242, 239, 228, 0.55);
+  }
+
+  .hinge-hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem 2.6rem 1.8rem;
+    background: linear-gradient(transparent, rgba(16, 24, 21, 0.72));
+  }
+
+  .hinge-status {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    min-width: 0;
+  }
+
+  .hinge-name {
+    font-family: var(--font-fraunces), serif;
+    font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+    font-weight: 560;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hinge-counter {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: rgba(242, 239, 228, 0.55);
+    white-space: nowrap;
+  }
+
+  .hinge-btns {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .hinge-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(242, 239, 228, 0.22);
+    background: rgba(23, 33, 30, 0.6);
+    color: #f2efe4;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .hinge-btn:hover,
+  .hinge-btn:focus-visible {
+    border-color: rgba(201, 161, 94, 0.7);
+    background: rgba(23, 33, 30, 0.85);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .hinge-btn-play [data-ico] {
+    grid-area: 1 / 1;
+  }
+
+  .hinge-icon-play {
+    display: none;
+  }
+
+  .hinge-btn-play[data-hinge-paused='true'] .hinge-icon-play {
+    display: block;
+  }
+
+  .hinge-btn-play[data-hinge-paused='true'] .hinge-icon-pause {
+    display: none;
+  }
+
+  .hinge-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .hinge-headline {
+      top: 1.4rem;
+      left: 1.3rem;
+      font-size: 1.7rem;
+    }
+
+    .hinge-hud {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+      padding: 1.1rem 1.3rem 1.3rem;
+    }
+
+    .hinge-status {
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .hinge-btns {
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .hinge-hint {
+      bottom: 9.6rem;
+      padding: 0 1.3rem;
+      font-size: 0.72rem;
+    }
+
+    .hinge-fallback {
+      inset: 4.6rem 1rem 10rem;
+    }
+  }
+</style>
+
+<script>
+  import { mountHinge } from './mount';
+
+  const section = document.querySelector<HTMLElement>('[data-hinge]');
+  if (section) mountHinge(section);
+</script>

@@ -1,0 +1,153 @@
+---
+import Layout from '@/layouts/layout.astro';
+import { baseUrl } from '@/utils/functions';
+
+const entries = [
+  {
+    id: 'portfolio-coil',
+    title: 'Portfolio Coil',
+    category: 'Scroll-driven 3D reel',
+    description:
+      'Curved WebGL project reel controlled by scroll, drag and keyboard on a warm paper stage.',
+    cover: baseUrl('/assets/portfolio-coil/forme-cover.jpeg').toString(),
+    link: '/portfolio-coil'
+  },
+  {
+    id: 'wedding-coil',
+    title: 'Wedding Coil',
+    category: 'Scroll-driven 3D reel',
+    description:
+      'Otto storie di matrimonio in un reel WebGL curvo, scandito dallo scroll e dalle immagini del portfolio di Stefano Lunardi.',
+    cover: baseUrl('/assets/wedding-coil/villa-tramonto.jpeg').toString(),
+    link: '/wedding-coil'
+  },
+  {
+    id: 'hinge',
+    title: 'HINGE',
+    category: 'Folding 3D portfolio wall',
+    description:
+      'Twelve mechanical tiles that break apart in a diagonal cascade to reveal the next project cover.',
+    cover: 'https://thepromptsfactory.com/assets/portfolio-coil/forme-cover.webp',
+    link: '/hinge'
+  }
+];
+---
+
+<Layout title='Catalog'>
+  <main class='catalog'>
+    <header class='catalog-head'>
+      <h1>Prompt results</h1>
+      <p>Interactive builds recreated from thepromptsfactory submissions.</p>
+    </header>
+    <ul class='catalog-grid'>
+      {
+        entries.map((entry) => (
+          <li>
+            <a class='catalog-card' href={entry.link}>
+              <img src={entry.cover} alt={`${entry.title} cover`} loading='lazy' />
+              <span class='catalog-card-body'>
+                <h2>{entry.title}</h2>
+                <p class='catalog-card-cat'>{entry.category}</p>
+                <p class='catalog-card-desc'>{entry.description}</p>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>
+
+<style>
+  .catalog {
+    min-height: 100vh;
+    background-color: #f3ede2;
+    padding: 4.5rem 1.5rem 6rem;
+  }
+
+  .catalog-head {
+    max-width: 72rem;
+    margin: 0 auto 3rem;
+  }
+
+  .catalog-head h1 {
+    font-family: var(--font-fraunces), serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    letter-spacing: -0.04em;
+    font-weight: 540;
+    color: #16110b;
+    line-height: 1;
+  }
+
+  .catalog-head p {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.95rem;
+    color: rgba(46, 38, 28, 0.7);
+    margin-top: 0.8rem;
+  }
+
+  .catalog-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  .catalog-card {
+    display: block;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(46, 38, 28, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .catalog-card:hover,
+  .catalog-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(46, 38, 28, 0.12);
+  }
+
+  .catalog-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 796;
+    object-fit: cover;
+  }
+
+  .catalog-card-body {
+    display: block;
+    padding: 0.9rem 1rem 1.1rem;
+  }
+
+  .catalog-card-body h2 {
+    font-family: var(--font-fraunces), serif;
+    font-size: 1.15rem;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    color: #16110b;
+  }
+
+  .catalog-card-cat {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(38, 30, 20, 0.55);
+    margin-top: 0.35rem;
+  }
+
+  .catalog-card-desc {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: rgba(46, 38, 28, 0.75);
+    margin-top: 0.5rem;
+  }
+</style>
