@@ -9,7 +9,7 @@ const entries = [
     category: 'Scroll-driven 3D reel',
     description:
       'Curved WebGL project reel controlled by scroll, drag and keyboard on a warm paper stage.',
-    cover: baseUrl('/assets/portfolio-coil/cover-desktop.jpg').toString(),
+    cover: baseUrl('/assets/portfolio-coil/cover-desktop.avif').toString(),
     link: baseUrl('/portfolio-coil')
   },
   {
@@ -18,7 +18,7 @@ const entries = [
     category: 'Scroll-driven 3D reel',
     description:
       'Otto storie di matrimonio in un reel WebGL curvo, scandito dallo scroll e dalle immagini del portfolio di Stefano Lunardi.',
-    cover: baseUrl('/assets/wedding-coil/cover-desktop.jpg').toString(),
+    cover: baseUrl('/assets/wedding-coil/cover-desktop.avif').toString(),
     link: baseUrl('/wedding-coil')
   },
   {
@@ -27,7 +27,7 @@ const entries = [
     category: 'Folding 3D portfolio wall',
     description:
       'Twelve mechanical tiles that break apart in a diagonal cascade to reveal the next project cover.',
-    cover: baseUrl('/assets/hinge/cover-desktop.jpg').toString(),
+    cover: baseUrl('/assets/hinge/cover-desktop.avif').toString(),
     link: baseUrl('/hinge')
   }
 ];
@@ -116,11 +116,12 @@ const entries = [
 <script>
   const cards = document.querySelectorAll('[data-spotlight]');
 
-  const updateSpotlight = (event) => {
-    const card = event.currentTarget;
+  const updateSpotlight = (event: Event) => {
+    const card = event.currentTarget as HTMLElement;
+    const pointer = event as PointerEvent;
     const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+    card.style.setProperty('--mx', `${pointer.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${pointer.clientY - rect.top}px`);
   };
 
   cards.forEach((card) => {

@@ -8,14 +8,14 @@ const projects: ReelProject[] = [
     name: 'Villa al tramonto',
     category: 'Destination wedding',
     description: "La villa si accende al calar del buio.",
-    image: '/assets/wedding-coil/villa-tramonto.jpeg',
+    image: '/assets/wedding-coil/villa-tramonto.avif',
     link: '#galleria'
   },
   {
     name: 'Ponte di Rialto',
     category: 'Venezia',
     description: 'Il bacio sotto la pietra del Rialto.',
-    image: '/assets/wedding-coil/ponte-rialto.jpeg',
+    image: '/assets/wedding-coil/ponte-rialto.avif',
     link: '#galleria'
   }
 ];

@@ -1,11 +1,12 @@
-import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { convertToAvif } from './optimize-assets.mjs';
 
 const require = createRequire(import.meta.url);
 
 const coverPathFor = (root, slug) =>
-  join(root, 'public', 'assets', slug, 'cover-desktop.jpg');
+  join(root, 'public', 'assets', slug, 'cover-desktop.avif');
 
 const getSlugs = (root) =>
   readdirSync(join(root, 'src', 'pages'))
@@ -55,18 +56,20 @@ const syncCovers = async ({ root, port }) => {
   try {
     for (const slug of missing) {
       const target = coverPathFor(root, slug);
+      const rawTarget = target.replace(/\.avif$/, '.png');
       mkdirSync(join(root, 'public', 'assets', slug), { recursive: true });
       console.log(`[covers] capturing: ${slug}`);
       await page.goto(`${base}/${slug}`, { waitUntil: 'load', timeout: 30000 });
       await page.waitForTimeout(3500);
-      await page.screenshot({ path: target, type: 'jpeg', quality: 88 });
+      await page.screenshot({ path: rawTarget, type: 'png' });
+      convertToAvif(rawTarget, target);
+      unlinkSync(rawTarget);
       console.log(`[covers] created: ${slug}`);
     }
   } finally {
     await browser.close();
   }
 
-  await browser.close();
   console.log(`[covers] state: ${slugs.length}/${slugs.length} covers ready`);
 };
 
