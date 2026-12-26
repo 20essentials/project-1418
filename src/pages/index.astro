@@ -1,112 +1,86 @@
 ---
-import Layout from '@/layouts/layout.astro';
-import { baseUrl } from '@/utils/functions';
-
-const entries = [
-  {
-    id: 'portfolio-coil',
-    title: 'Portfolio Coil',
-    category: 'Scroll-driven 3D reel',
-    description:
-      'Curved WebGL project reel controlled by scroll, drag and keyboard on a warm paper stage.',
-    cover: baseUrl('/assets/portfolio-coil/cover-desktop.avif').toString(),
-    link: baseUrl('/portfolio-coil')
-  },
-  {
-    id: 'wedding-coil',
-    title: 'Wedding Coil',
-    category: 'Scroll-driven 3D reel',
-    description:
-      'Otto storie di matrimonio in un reel WebGL curvo, scandito dallo scroll e dalle immagini del portfolio di Stefano Lunardi.',
-    cover: baseUrl('/assets/wedding-coil/cover-desktop.avif').toString(),
-    link: baseUrl('/wedding-coil')
-  },
-  {
-    id: 'hinge',
-    title: 'HINGE',
-    category: 'Folding 3D portfolio wall',
-    description:
-      'Twelve mechanical tiles that break apart in a diagonal cascade to reveal the next project cover.',
-    cover: baseUrl('/assets/hinge/cover-desktop.avif').toString(),
-    link: baseUrl('/hinge')
-  }
-];
+import Layout from "@/layouts/layout.astro";
+import { projects } from "@/utils/projects-array";
 ---
 
-<Layout title='Catalog'>
-  <Fragment slot='head'>
-    <link rel='preconnect' href='https://fonts.googleapis.com' />
-    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+<Layout title="Catalog">
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel='stylesheet'
-      href='https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap'
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
     />
   </Fragment>
 
-  <main class='catalog'>
-    <header class='catalog-head'>
-      <p class='catalog-eyebrow'>
-        <span class='catalog-dot' aria-hidden='true'></span>
+  <main class="catalog">
+    <header class="catalog-head">
+      <p class="catalog-eyebrow">
+        <span class="catalog-dot" aria-hidden="true"></span>
         Prompt results
-        <span class='catalog-count'>/ {entries.length} builds</span>
+        <span class="catalog-count">/ {projects.length} builds</span>
       </p>
-      <h1 class='catalog-title'>
-        Interactive<br /><span class='catalog-title-muted'>experiments.</span>
+      <h1 class="catalog-title">
+        Interactive
+        <br />
+        <span class="catalog-title-muted">experiments.</span>
       </h1>
-      <div class='catalog-meta'>
-        <p>Recreations from thepromptsfactory submissions, built for the browser.</p>
-        <span>Scroll to explore</span>
-      </div>
     </header>
 
-    <ul class='catalog-grid'>
-      {
-        entries.map((entry, index) => (
-          <li class={`catalog-item catalog-item-${index + 1}`} style={`--delay: ${index * 110}ms`}>
-            <a class='spotlight-card' href={entry.link} data-spotlight>
-              <div class='spotlight-card-media'>
-                <img
-                  src={entry.cover}
-                  alt={`${entry.title} desktop preview`}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                />
-                <span class='spotlight-card-index'>{String(index + 1).padStart(2, '0')}</span>
-                <span class='spotlight-card-arrow' aria-hidden='true'>
-                  <svg viewBox='0 0 24 24' width='18' height='18' fill='none'>
-                    <path
-                      d='M7 17L17 7M17 7H8M17 7V16'
-                      stroke='currentColor'
-                      stroke-width='1.6'
-                      stroke-linecap='round'
-                      stroke-linejoin='round'
-                    />
-                  </svg>
-                </span>
-              </div>
-              <div class='spotlight-card-body'>
-                <span class='spotlight-card-cat'>{entry.category}</span>
-                <h2>{entry.title}</h2>
-                <p>{entry.description}</p>
-                <span class='spotlight-card-cta'>
-                  View build
-                  <svg viewBox='0 0 24 24' width='14' height='14' fill='none' aria-hidden='true'>
-                    <path
-                      d='M5 12h14M13 6l6 6-6 6'
-                      stroke='currentColor'
-                      stroke-width='1.6'
-                      stroke-linecap='round'
-                      stroke-linejoin='round'
-                    />
-                  </svg>
-                </span>
-              </div>
-            </a>
-          </li>
-        ))
-      }
+    <ul class="catalog-grid">
+      {projects.map((project, index) => (
+        <li class="catalog-item" style={`--delay: ${index * 110}ms`}>
+          <a class="spotlight-card" href={project.link} data-spotlight>
+            <div class="spotlight-card-media">
+              <img
+                src={project.cover}
+                alt={`${project.title} desktop preview`}
+                loading={index === 0 ? "eager" : "lazy"}
+              />
+              <span class="spotlight-card-index">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="spotlight-card-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+                  <path
+                    d="M7 17L17 7M17 7H8M17 7V16"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+            <div class="spotlight-card-body">
+              <span class="spotlight-card-cat">{project.category}</span>
+              <h2>{project.title}</h2>
+              <p>{project.description}</p>
+              <span class="spotlight-card-cta">
+                View build
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
 
-    <footer class='catalog-foot'>
+    <footer class="catalog-foot">
       <span>© 2026 Prompt Results</span>
       <span>Built for motion</span>
     </footer>
@@ -114,18 +88,18 @@ const entries = [
 </Layout>
 
 <script>
-  const cards = document.querySelectorAll('[data-spotlight]');
+  const cards = document.querySelectorAll("[data-spotlight]");
 
   const updateSpotlight = (event: Event) => {
     const card = event.currentTarget as HTMLElement;
     const pointer = event as PointerEvent;
     const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${pointer.clientX - rect.left}px`);
-    card.style.setProperty('--my', `${pointer.clientY - rect.top}px`);
+    card.style.setProperty("--mx", `${pointer.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${pointer.clientY - rect.top}px`);
   };
 
   cards.forEach((card) => {
-    card.addEventListener('pointermove', updateSpotlight);
+    card.addEventListener("pointermove", updateSpotlight);
   });
 </script>
 
@@ -138,23 +112,35 @@ const entries = [
     padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 3rem) 3rem;
     background: #070708;
     color: #f4f4f5;
-    font-family: 'Geist', var(--font-inter), sans-serif;
+    font-family: "Geist", var(--font-inter), sans-serif;
   }
 
   .catalog::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -2;
     background:
-      radial-gradient(900px 520px at 14% -8%, rgba(124, 148, 255, 0.14), transparent 62%),
-      radial-gradient(760px 520px at 92% 16%, rgba(255, 176, 118, 0.09), transparent 62%),
-      radial-gradient(900px 640px at 50% 112%, rgba(168, 126, 255, 0.08), transparent 64%);
+      radial-gradient(
+        900px 520px at 14% -8%,
+        rgba(124, 148, 255, 0.14),
+        transparent 62%
+      ),
+      radial-gradient(
+        760px 520px at 92% 16%,
+        rgba(255, 176, 118, 0.09),
+        transparent 62%
+      ),
+      radial-gradient(
+        900px 640px at 50% 112%,
+        rgba(168, 126, 255, 0.08),
+        transparent 64%
+      );
     pointer-events: none;
   }
 
   .catalog::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -180,7 +166,7 @@ const entries = [
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(12px);
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 0.66rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -201,7 +187,7 @@ const entries = [
 
   .catalog-title {
     margin-top: 1.75rem;
-    font-family: 'Geist', sans-serif;
+    font-family: "Geist", sans-serif;
     font-size: clamp(3rem, 7.5vw, 6.6rem);
     font-weight: 500;
     line-height: 0.94;
@@ -212,32 +198,6 @@ const entries = [
   .catalog-title-muted {
     color: rgba(255, 255, 255, 0.36);
     font-weight: 400;
-  }
-
-  .catalog-meta {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-top: 2rem;
-    padding-bottom: 1.75rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .catalog-meta p {
-    max-width: 34ch;
-    color: rgba(255, 255, 255, 0.54);
-    font-size: 0.95rem;
-    line-height: 1.55;
-  }
-
-  .catalog-meta span {
-    font-family: 'Geist Mono', monospace;
-    font-size: 0.66rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.38);
-    white-space: nowrap;
   }
 
   .catalog-grid {
@@ -252,17 +212,22 @@ const entries = [
     list-style: none;
   }
 
-  .catalog-item-1 {
+  .catalog-grid > li:nth-child(4n + 1) {
     grid-column: 1 / span 7;
   }
 
-  .catalog-item-2 {
+  .catalog-grid > li:nth-child(4n + 2) {
     grid-column: 8 / span 5;
     margin-top: clamp(1.5rem, 4vw, 3.5rem);
   }
 
-  .catalog-item-3 {
-    grid-column: 5 / span 7;
+  .catalog-grid > li:nth-child(4n + 3) {
+    grid-column: 2 / span 5;
+  }
+
+  .catalog-grid > li:nth-child(4n + 4) {
+    grid-column: 7 / span 6;
+    margin-top: clamp(1.5rem, 4vw, 3.5rem);
   }
 
   .spotlight-card {
@@ -276,7 +241,11 @@ const entries = [
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 20px;
     background:
-      radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.07), transparent 46%),
+      radial-gradient(
+        520px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.07),
+        transparent 46%
+      ),
       rgba(255, 255, 255, 0.02);
     color: inherit;
     text-decoration: none;
@@ -287,7 +256,7 @@ const entries = [
   }
 
   .spotlight-card::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     z-index: 3;
@@ -334,10 +303,15 @@ const entries = [
   }
 
   .spotlight-card-media::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 38%, rgba(7, 7, 8, 0.5) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.05),
+      transparent 38%,
+      rgba(7, 7, 8, 0.5) 100%
+    );
     pointer-events: none;
   }
 
@@ -367,7 +341,7 @@ const entries = [
     border-radius: 999px;
     background: rgba(7, 7, 8, 0.5);
     backdrop-filter: blur(12px);
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 0.66rem;
     letter-spacing: 0.12em;
     color: rgba(255, 255, 255, 0.85);
@@ -414,7 +388,7 @@ const entries = [
   }
 
   .spotlight-card-cat {
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 0.64rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -422,7 +396,7 @@ const entries = [
   }
 
   .spotlight-card-body h2 {
-    font-family: 'Geist', sans-serif;
+    font-family: "Geist", sans-serif;
     font-size: clamp(1.35rem, 2vw, 1.8rem);
     font-weight: 500;
     line-height: 1.05;
@@ -442,7 +416,7 @@ const entries = [
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.5rem;
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 0.66rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -465,7 +439,7 @@ const entries = [
     margin: 5rem auto 0;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 0.64rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -491,10 +465,6 @@ const entries = [
     animation-delay: 0.06s;
   }
 
-  .catalog-meta {
-    animation-delay: 0.14s;
-  }
-
   .catalog-grid > li {
     animation: catalog-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--delay, 0ms);
@@ -505,17 +475,9 @@ const entries = [
       grid-template-columns: 1fr;
     }
 
-    .catalog-item-1,
-    .catalog-item-2,
-    .catalog-item-3 {
+    .catalog-grid > li:nth-child(n) {
       grid-column: 1 / -1;
       margin-top: 0;
-    }
-
-    .catalog-meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1.25rem;
     }
   }
 
