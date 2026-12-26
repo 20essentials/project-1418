@@ -1,67 +1,83 @@
 ---
-import { FallbackGrid } from './fallback-grid';
-import { baseUrl } from '@/utils/functions';
-import type { ReelProject } from './engine';
+import { FallbackGrid } from "./fallback-grid";
+import { baseUrl } from "@/utils/functions";
+import type { ReelProject } from "./engine";
 
 const projects: ReelProject[] = [
   {
-    name: 'FORME',
-    category: 'Architecture',
+    name: "FORME",
+    category: "Architecture",
     description:
-      'Concrete volumes shaped by Mediterranean light, a house that balances mass and openness.',
-    image: baseUrl('/assets/portfolio-coil/forme-cover.avif').toString(),
-    link: '#'
+      "Concrete volumes shaped by Mediterranean light, a house that balances mass and openness.",
+    image: baseUrl("/assets/portfolio-coil/forme-cover.avif").toString(),
+    link: "#",
   },
   {
-    name: 'TIDAL',
-    category: 'Travel',
+    name: "TIDAL",
+    category: "Travel",
     description:
-      'Slow-travel itineraries mapped along the Atlantic coastline between harbors and dunes.',
-    image: baseUrl('/assets/portfolio-coil/tidal-cover.avif').toString(),
-    link: '#'
+      "Slow-travel itineraries mapped along the Atlantic coastline between harbors and dunes.",
+    image: baseUrl("/assets/portfolio-coil/tidal-cover.avif").toString(),
+    link: "#",
   },
   {
-    name: 'INDEX',
-    category: 'Creative studio',
+    name: "INDEX",
+    category: "Creative studio",
     description:
-      'An experimental studio practice splicing typography, code and analog print.',
-    image: baseUrl('/assets/portfolio-coil/index-cover.avif').toString(),
-    link: '#'
+      "An experimental studio practice splicing typography, code and analog print.",
+    image: baseUrl("/assets/portfolio-coil/index-cover.avif").toString(),
+    link: "#",
   },
   {
-    name: 'MORPH',
-    category: 'Product design',
+    name: "MORPH",
+    category: "Product design",
     description:
-      'Modular everyday objects engineered from recycled polymers and quiet mechanics.',
-    image: baseUrl('/assets/portfolio-coil/morph-cover.avif').toString(),
-    link: '#'
+      "Modular everyday objects engineered from recycled polymers and quiet mechanics.",
+    image: baseUrl("/assets/portfolio-coil/morph-cover.avif").toString(),
+    link: "#",
   },
   {
-    name: 'MAISON',
-    category: 'Interiors',
+    name: "MAISON",
+    category: "Interiors",
     description:
-      'Restored 1930s apartments composed around oak, travertine and soft daylight.',
-    image: baseUrl('/assets/portfolio-coil/maison-cover.avif').toString(),
-    link: '#'
+      "Restored 1930s apartments composed around oak, travertine and soft daylight.",
+    image: baseUrl("/assets/portfolio-coil/maison-cover.avif").toString(),
+    link: "#",
   },
   {
-    name: 'VERDANT',
-    category: 'Hospitality',
+    name: "VERDANT",
+    category: "Hospitality",
     description:
-      'A greenhouse restaurant and hotel where seasonal menus meet living architecture.',
-    image: baseUrl('/assets/portfolio-coil/verdant-cover.avif').toString(),
-    link: '#'
-  }
+      "A greenhouse restaurant and hotel where seasonal menus meet living architecture.",
+    image: baseUrl("/assets/portfolio-coil/verdant-cover.avif").toString(),
+    link: "#",
+  },
 ];
 ---
 
-<section class='coil' data-coil role='region' aria-label='Portfolio projects' tabindex='0'>
-  <h2 class='coil-headline'>Good work.<br />Different perspectives.</h2>
-  <canvas class='coil-canvas' data-coil-canvas role='img'></canvas>
-  <FallbackGrid client:only='react' projects={projects} />
-  <p class='coil-hint' data-coil-hint>Scroll or drag to explore</p>
-  <p class='coil-live' data-coil-live aria-live='polite'></p>
-  <script type='application/json' data-coil-projects set:html={JSON.stringify(projects)} />
+<section
+  class="coil"
+  data-coil
+  role="region"
+  aria-label="Portfolio projects"
+  tabindex="0"
+>
+  <h2 class="coil-headline">
+    Good work.
+    <br />
+    Different perspectives.
+  </h2>
+  <canvas class="coil-canvas" data-coil-canvas role="img"></canvas>
+  <FallbackGrid client:only="react" projects={projects} />
+  <p class="coil-hint" data-coil-hint>
+    Scroll or drag to explore
+  </p>
+  <p class="coil-live" data-coil-live aria-live="polite"></p>
+  <script
+    type="application/json"
+    data-coil-projects
+    set:html={JSON.stringify(projects)}
+  />
 </section>
 
 <style is:global>
@@ -74,7 +90,7 @@ const projects: ReelProject[] = [
   }
 
   .coil::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background-image: radial-gradient(
@@ -89,15 +105,27 @@ const projects: ReelProject[] = [
   }
 
   .coil::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
     background:
-      radial-gradient(1200px 700px at 24% 12%, rgba(255, 255, 255, 0.6), transparent 70%),
-      radial-gradient(1500px 900px at 78% 88%, rgba(84, 62, 40, 0.13), transparent 72%),
-      radial-gradient(900px 620px at 70% 30%, rgba(255, 244, 224, 0.35), transparent 75%);
+      radial-gradient(
+        1200px 700px at 24% 12%,
+        rgba(255, 255, 255, 0.6),
+        transparent 70%
+      ),
+      radial-gradient(
+        1500px 900px at 78% 88%,
+        rgba(84, 62, 40, 0.13),
+        transparent 72%
+      ),
+      radial-gradient(
+        900px 620px at 70% 30%,
+        rgba(255, 244, 224, 0.35),
+        transparent 75%
+      );
   }
 
   .coil:focus-visible {
@@ -207,8 +235,8 @@ const projects: ReelProject[] = [
 </style>
 
 <script>
-  import { mountReel } from './mount';
+  import { mountReel } from "./mount";
 
-  const section = document.querySelector<HTMLElement>('[data-coil]');
+  const section = document.querySelector<HTMLElement>("[data-coil]");
   if (section) mountReel(section);
 </script>

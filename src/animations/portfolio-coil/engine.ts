@@ -52,7 +52,7 @@ export const computeLayout = (vw: number, vh: number): ReelLayout => {
     radius: 5.6 * f,
     depth,
     pitch: 0.52 * scale,
-    frontFraction
+    frontFraction,
   };
 };
 
@@ -70,7 +70,7 @@ export const cardTransform = (
   phase: number,
   layout: ReelLayout,
   n: number,
-  lean = 0
+  lean = 0,
 ): CardTransform => {
   const rel = wrapRel(i - phase, n);
   const theta = rel * STEP;
@@ -79,7 +79,7 @@ export const cardTransform = (
   const z = Math.cos(theta) * layout.depth - Z_OFFSET;
   const rotY = Math.atan2(
     layout.depth * Math.sin(theta),
-    layout.radius * Math.cos(theta)
+    layout.radius * Math.cos(theta),
   );
   const rotX = rel * -0.01 + lean;
   const visible = Math.cos(rotY) > 0.03;
@@ -91,13 +91,13 @@ export const clampDt = (dt: number): number => Math.min(Math.max(dt, 0), 0.05);
 export const smoothPhase = (
   phase: number,
   target: number,
-  dt: number
+  dt: number,
 ): number => phase + (target - phase) * (1 - Math.exp(-13 * dt));
 
 export const wheelImpulse = (
   dy: number,
   dx: number,
-  deltaMode: number
+  deltaMode: number,
 ): number => {
   const d = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
   const v = deltaMode === 1 ? d * 33 : d;
@@ -133,21 +133,63 @@ export interface CoverStyle {
 }
 
 const COVER_STYLES: CoverStyle[] = [
-  { bg: '#ece7dd', ink: '#262421', soft: '#948c7e', accent: '#b4552d', artA: '#b4552d', artB: '#e8decf' },
-  { bg: '#e9eff0', ink: '#17333a', soft: '#7d9aa0', accent: '#0e6f7a', artA: '#0e6f7a', artB: '#d3e6e7' },
-  { bg: '#f0ede6', ink: '#141414', soft: '#8f8b84', accent: '#d84a2b', artA: '#d84a2b', artB: '#efe9df' },
-  { bg: '#efeaf2', ink: '#241f2e', soft: '#948b9e', accent: '#6a4bd8', artA: '#6a4bd8', artB: '#e6def0' },
-  { bg: '#f2eae0', ink: '#35281f', soft: '#9c8b7a', accent: '#a5602f', artA: '#a5602f', artB: '#ecdfce' },
-  { bg: '#eef0e4', ink: '#22301e', soft: '#8b9479', accent: '#3f6b32', artA: '#3f6b32', artB: '#e2e8d2' }
+  {
+    bg: "#ece7dd",
+    ink: "#262421",
+    soft: "#948c7e",
+    accent: "#b4552d",
+    artA: "#b4552d",
+    artB: "#e8decf",
+  },
+  {
+    bg: "#e9eff0",
+    ink: "#17333a",
+    soft: "#7d9aa0",
+    accent: "#0e6f7a",
+    artA: "#0e6f7a",
+    artB: "#d3e6e7",
+  },
+  {
+    bg: "#f0ede6",
+    ink: "#141414",
+    soft: "#8f8b84",
+    accent: "#d84a2b",
+    artA: "#d84a2b",
+    artB: "#efe9df",
+  },
+  {
+    bg: "#efeaf2",
+    ink: "#241f2e",
+    soft: "#948b9e",
+    accent: "#6a4bd8",
+    artA: "#6a4bd8",
+    artB: "#e6def0",
+  },
+  {
+    bg: "#f2eae0",
+    ink: "#35281f",
+    soft: "#9c8b7a",
+    accent: "#a5602f",
+    artA: "#a5602f",
+    artB: "#ecdfce",
+  },
+  {
+    bg: "#eef0e4",
+    ink: "#22301e",
+    soft: "#8b9479",
+    accent: "#3f6b32",
+    artA: "#3f6b32",
+    artB: "#e2e8d2",
+  },
 ];
 
 const COVER_W = 1200;
 const COVER_H = 796;
 
 const wrapLines = (text: string, max: number): string[] => {
-  const words = text.split(' ');
+  const words = text.split(" ");
   const lines: string[] = [];
-  let line = '';
+  let line = "";
   for (const word of words) {
     const next = line ? `${line} ${word}` : word;
     if (next.length > max && line) {
@@ -164,36 +206,36 @@ const wrapLines = (text: string, max: number): string[] => {
 export const buildCover = (
   project: ReelProject,
   i = 0,
-  doc: Document = document
+  doc: Document = document,
 ): HTMLCanvasElement | null => {
-  const canvas = doc.createElement('canvas');
+  const canvas = doc.createElement("canvas");
   canvas.width = COVER_W;
   canvas.height = COVER_H;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const style = COVER_STYLES[i % COVER_STYLES.length];
   ctx.fillStyle = style.bg;
   ctx.fillRect(0, 0, COVER_W, COVER_H);
   ctx.fillStyle = style.ink;
-  ctx.font = '700 30px Inter, Arial, sans-serif';
+  ctx.font = "700 30px Inter, Arial, sans-serif";
   ctx.fillText(project.name, 72, 88);
-  ctx.font = '400 17px Inter, Arial, sans-serif';
+  ctx.font = "400 17px Inter, Arial, sans-serif";
   ctx.fillStyle = style.soft;
-  ctx.textAlign = 'right';
-  ctx.fillText('Work     Studio     Contact', COVER_W - 72, 88);
-  ctx.textAlign = 'left';
+  ctx.textAlign = "right";
+  ctx.fillText("Work     Studio     Contact", COVER_W - 72, 88);
+  ctx.textAlign = "left";
   ctx.beginPath();
   ctx.moveTo(72, 116);
   ctx.lineTo(COVER_W - 72, 116);
   ctx.stroke();
   ctx.fillStyle = style.accent;
-  ctx.font = '700 21px Inter, Arial, sans-serif';
+  ctx.font = "700 21px Inter, Arial, sans-serif";
   ctx.fillText(project.category.toUpperCase(), 72, 236);
   ctx.fillStyle = style.ink;
-  ctx.font = '800 132px Inter, Arial, sans-serif';
+  ctx.font = "800 132px Inter, Arial, sans-serif";
   ctx.fillText(project.name, 64, 396);
   ctx.fillStyle = style.soft;
-  ctx.font = '400 25px Inter, Arial, sans-serif';
+  ctx.font = "400 25px Inter, Arial, sans-serif";
   const lines = wrapLines(project.description, 44);
   lines.forEach((line, li) => {
     ctx.fillText(line, 72, 452 + li * 40);
@@ -222,10 +264,10 @@ export const buildCover = (
   ctx.lineTo(COVER_W - 72, 716);
   ctx.stroke();
   ctx.fillStyle = style.soft;
-  ctx.font = '400 15px Inter, Arial, sans-serif';
+  ctx.font = "400 15px Inter, Arial, sans-serif";
   ctx.fillText(`© 2026 ${project.name}`, 72, 752);
-  ctx.textAlign = 'right';
-  ctx.fillText('Next project →', COVER_W - 72, 752);
-  ctx.textAlign = 'left';
+  ctx.textAlign = "right";
+  ctx.fillText("Next project →", COVER_W - 72, 752);
+  ctx.textAlign = "left";
   return canvas;
 };

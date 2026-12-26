@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from "three";
 import {
   PLANE_W,
   PLANE_H,
@@ -20,8 +20,8 @@ import {
   computeLayout,
   ariaText,
   type ReelProject,
-  type ReelLayout
-} from './engine';
+  type ReelLayout,
+} from "./engine";
 
 const VERTEX_SHADER = `
 uniform float uBend;
@@ -77,7 +77,7 @@ interface Card {
 
 const readProjects = (section: HTMLElement): ReelProject[] => {
   const el = section.querySelector<HTMLScriptElement>(
-    'script[type="application/json"][data-coil-projects]'
+    'script[type="application/json"][data-coil-projects]',
   );
   if (!el || !el.textContent) return [];
   try {
@@ -102,26 +102,31 @@ export interface MountResult {
 
 export const mountReel = (section: HTMLElement): MountResult | null => {
   if (section.dataset.coilInit) return null;
-  section.dataset.coilInit = 'true';
+  section.dataset.coilInit = "true";
 
-  const canvas = section.querySelector<HTMLCanvasElement>('[data-coil-canvas]');
-  const hint = section.querySelector<HTMLElement>('[data-coil-hint]');
-  const live = section.querySelector<HTMLElement>('[data-coil-live]');
+  const canvas = section.querySelector<HTMLCanvasElement>("[data-coil-canvas]");
+  const hint = section.querySelector<HTMLElement>("[data-coil-hint]");
+  const live = section.querySelector<HTMLElement>("[data-coil-live]");
   const projects = readProjects(section);
   const n = projects.length;
   if (!canvas || n === 0) return null;
 
-  const gallery = new URLSearchParams(window.location.search).has('gallery');
-  if (hint && gallery) hint.style.display = 'none';
+  const gallery = new URLSearchParams(window.location.search).has("gallery");
+  if (hint && gallery) hint.style.display = "none";
 
-  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const dispatchFallback = () => {
-    canvas.setAttribute('hidden', '');
+    canvas.setAttribute("hidden", "");
     section.dispatchEvent(
-      new CustomEvent('coil:fallback', {
-        detail: { sources: projects.map((project) => ({ ...project, src: project.image })) }
-      })
+      new CustomEvent("coil:fallback", {
+        detail: {
+          sources: projects.map((project) => ({
+            ...project,
+            src: project.image,
+          })),
+        },
+      }),
     );
   };
 
@@ -131,7 +136,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
         canvas,
         alpha: true,
         antialias: true,
-        powerPreference: 'high-performance'
+        powerPreference: "high-performance",
       });
       if (candidate.getContext()) return candidate;
       candidate.dispose();
@@ -162,13 +167,13 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
       uTexAspect: { value: PLANE_ASPECT },
       uBend: { value: BEND_BASE },
       uTime: { value: 0 },
-      uRipple: { value: RIPPLE }
+      uRipple: { value: RIPPLE },
     };
     const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
       uniforms,
-      transparent: true
+      transparent: true,
     });
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
@@ -200,8 +205,8 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     const project = projects[idx];
     if (!project) return;
     canvas.setAttribute(
-      'aria-label',
-      `Portfolio reel. Current project: ${project.name}, ${project.category}. ${project.description}`
+      "aria-label",
+      `Portfolio reel. Current project: ${project.name}, ${project.category}. ${project.description}`,
     );
     if (live) live.textContent = ariaText(project);
   };
@@ -251,7 +256,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
   const isRunning = () => pageVisible && inView && externalActive !== false;
 
   const emitState = () => {
-    section.dataset.coilState = isRunning() ? 'running' : 'paused';
+    section.dataset.coilState = isRunning() ? "running" : "paused";
   };
 
   const start = () => {
@@ -280,7 +285,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
   resizeObserver.observe(canvas);
 
   const onResize = () => refreshSize();
-  window.addEventListener('resize', onResize);
+  window.addEventListener("resize", onResize);
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -288,7 +293,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
       if (isRunning()) start();
       else stopTick();
     },
-    { threshold: 0, rootMargin: '-48px 0px -48px 0px' }
+    { threshold: 0, rootMargin: "-48px 0px -48px 0px" },
   );
   observer.observe(section);
 
@@ -297,16 +302,19 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     if (pageVisible) start();
     else stopTick();
   };
-  document.addEventListener('visibilitychange', onVisibility);
+  document.addEventListener("visibilitychange", onVisibility);
 
   const onMessage = (e: MessageEvent) => {
     if (e.origin !== window.location.origin) return;
     const data: unknown = e.data;
-    if (!data || typeof data !== 'object') return;
+    if (!data || typeof data !== "object") return;
     const msg = data as { type?: string; active?: boolean };
-    if (msg.type === 'portfolio-reel:active' && typeof msg.active === 'boolean') {
+    if (
+      msg.type === "portfolio-reel:active" &&
+      typeof msg.active === "boolean"
+    ) {
       externalActive = msg.active;
-    } else if (msg.type === 'still-active') {
+    } else if (msg.type === "still-active") {
       externalActive = true;
     } else {
       return;
@@ -314,11 +322,14 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     if (isRunning()) start();
     else stopTick();
   };
-  window.addEventListener('message', onMessage);
+  window.addEventListener("message", onMessage);
 
   if (window.parent !== window) {
     try {
-      window.parent.postMessage({ type: 'website-ready', gallery }, window.location.origin);
+      window.parent.postMessage(
+        { type: "website-ready", gallery },
+        window.location.origin,
+      );
     } catch {}
   }
 
@@ -326,7 +337,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     e.preventDefault();
     target += wheelImpulse(e.deltaY, e.deltaX, e.deltaMode);
   };
-  section.addEventListener('wheel', onWheel, { passive: false });
+  section.addEventListener("wheel", onWheel, { passive: false });
 
   let dragging = false;
   let dragStartX = 0;
@@ -346,7 +357,7 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     dragStartY = e.clientY;
     dragBase = target;
     canvas.setPointerCapture(e.pointerId);
-    section.dataset.coilGrabbing = 'true';
+    section.dataset.coilGrabbing = "true";
   };
 
   const onPointerMove = (e: PointerEvent) => {
@@ -364,25 +375,25 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
     target = settleTarget(target);
   };
 
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointermove', onPointerMove);
-  canvas.addEventListener('pointerup', settle);
-  canvas.addEventListener('pointercancel', settle);
+  canvas.addEventListener("pointerdown", onPointerDown);
+  canvas.addEventListener("pointermove", onPointerMove);
+  canvas.addEventListener("pointerup", settle);
+  canvas.addEventListener("pointercancel", settle);
 
   const onKeyDown = (e: KeyboardEvent) => {
     const key = e.key;
-    if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown') {
+    if (key === "ArrowRight" || key === "ArrowDown" || key === "PageDown") {
       target += 1;
-    } else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') {
+    } else if (key === "ArrowLeft" || key === "ArrowUp" || key === "PageUp") {
       target -= 1;
-    } else if (key === 'Home') {
+    } else if (key === "Home") {
       target = homeTarget(target, n);
     } else {
       return;
     }
     e.preventDefault();
   };
-  section.addEventListener('keydown', onKeyDown);
+  section.addEventListener("keydown", onKeyDown);
 
   updateAria(0);
   refreshSize();
@@ -393,21 +404,21 @@ export const mountReel = (section: HTMLElement): MountResult | null => {
       stopTick();
       resizeObserver.disconnect();
       observer.disconnect();
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('message', onMessage);
-      section.removeEventListener('wheel', onWheel);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', settle);
-      canvas.removeEventListener('pointercancel', settle);
-      section.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("message", onMessage);
+      section.removeEventListener("wheel", onWheel);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", settle);
+      canvas.removeEventListener("pointercancel", settle);
+      section.removeEventListener("keydown", onKeyDown);
       geometry.dispose();
       for (const card of cards) {
         card.mesh.material.dispose();
         if (card.uniforms.uMap.value) card.uniforms.uMap.value.dispose();
       }
       renderer.dispose();
-    }
+    },
   };
 };

@@ -1,65 +1,65 @@
 ---
-import { baseUrl } from '@/utils/functions';
-import { FallbackGrid } from './fallback-grid';
-import type { ReelProject } from './engine';
+import { baseUrl } from "@/utils/functions";
+import { FallbackGrid } from "./fallback-grid";
+import type { ReelProject } from "./engine";
 
 const projectData = [
   {
-    name: 'Villa al tramonto',
-    category: 'Destination wedding',
+    name: "Villa al tramonto",
+    category: "Destination wedding",
     description:
       "La villa si accende al calar del buio: il ricevimento ripreso dall'alto, tra cipressi e colline venete.",
-    file: 'villa-tramonto.avif'
+    file: "villa-tramonto.avif",
   },
   {
-    name: 'Ponte di Rialto',
-    category: 'Venezia',
+    name: "Ponte di Rialto",
+    category: "Venezia",
     description:
-      'Il bacio sotto la pietra del Rialto, riflesso nel Canal Grande mentre la città continua a vivere.',
-    file: 'ponte-rialto.avif'
+      "Il bacio sotto la pietra del Rialto, riflesso nel Canal Grande mentre la città continua a vivere.",
+    file: "ponte-rialto.avif",
   },
   {
     name: "L'ultima corsa",
-    category: 'Reportage',
+    category: "Reportage",
     description:
       "La macchina degli sposi torna a casa all'imbrunire, i fari accesi tra i filari e un cielo che brucia.",
-    file: 'ultima-corsa.avif'
+    file: "ultima-corsa.avif",
   },
   {
-    name: 'La spider',
-    category: 'Reportage',
+    name: "La spider",
+    category: "Reportage",
     description:
       "Gli sposi lungo il lago in una cabriolet d'epoca: movimento, luce naturale e niente posa.",
-    file: 'la-spider.avif'
+    file: "la-spider.avif",
   },
   {
-    name: 'Sotto il velo',
-    category: 'Fine Art',
+    name: "Sotto il velo",
+    category: "Fine Art",
     description:
       "Due volti nella penombra del fienile, avvolti dal velo: solo luce naturale e un'emozione vera.",
-    file: 'sotto-il-velo.avif'
+    file: "sotto-il-velo.avif",
   },
   {
-    name: 'La risata',
-    category: 'Reportage',
+    name: "La risata",
+    category: "Reportage",
     description:
       "Il velo al vento e una risata che non si può ripetere: l'attimo reale, non la posa.",
-    file: 'la-risata.avif'
+    file: "la-risata.avif",
   },
   {
-    name: 'Le lacrime',
-    category: 'Emozioni',
+    name: "Le lacrime",
+    category: "Emozioni",
     description:
-      'I genitori durante lo scambio degli anelli: la foto che nessuno ordina, ma che tutti ricordano.',
-    file: 'le-lacrime.avif'
+      "I genitori durante lo scambio degli anelli: la foto che nessuno ordina, ma che tutti ricordano.",
+    file: "le-lacrime.avif",
   },
   {
-    name: 'Lo sposo e i suoi',
-    category: 'Venezia',
+    name: "Lo sposo e i suoi",
+    category: "Venezia",
     description:
-      'Lo sposo in giacca bianca disceso dallo scalinale della villa, gli amici un passo dietro di lui.',
-    file: 'lo-sposo-e-i-suoi.avif'
-  }
+      "Lo sposo in giacca bianca disceso dallo scalinale della villa, gli amici un passo dietro di lui.",
+    file: "lo-sposo-e-i-suoi.avif",
+  },
 ] as const;
 
 const projects: ReelProject[] = projectData.map((project) => ({
@@ -67,18 +67,34 @@ const projects: ReelProject[] = projectData.map((project) => ({
   category: project.category,
   description: project.description,
   image: baseUrl(`/assets/wedding-coil/${project.file}`).toString(),
-  link: '#galleria'
+  link: "#galleria",
 }));
 ---
 
-<div class='coil-wrap' data-coil-wrap>
-  <section class='coil' data-coil role='region' aria-label='Reel dei progetti di matrimonio' tabindex='0'>
-    <h2 class='coil-headline'>Ogni scatto,<br />un'opera.</h2>
-    <canvas class='coil-canvas' data-coil-canvas role='img'></canvas>
-    <FallbackGrid client:only='react' projects={projects} />
-    <p class='coil-hint' data-coil-hint>Scrolla o trascina per esplorare</p>
-    <p class='coil-live' data-coil-live aria-live='polite'></p>
-    <script type='application/json' data-coil-projects set:html={JSON.stringify(projects)} />
+<div class="coil-wrap" data-coil-wrap>
+  <section
+    class="coil"
+    data-coil
+    role="region"
+    aria-label="Reel dei progetti di matrimonio"
+    tabindex="0"
+  >
+    <h2 class="coil-headline">
+      Ogni scatto,
+      <br />
+      un'opera.
+    </h2>
+    <canvas class="coil-canvas" data-coil-canvas role="img"></canvas>
+    <FallbackGrid client:only="react" projects={projects} />
+    <p class="coil-hint" data-coil-hint>
+      Scrolla o trascina per esplorare
+    </p>
+    <p class="coil-live" data-coil-live aria-live="polite"></p>
+    <script
+      type="application/json"
+      data-coil-projects
+      set:html={JSON.stringify(projects)}
+    />
   </section>
 </div>
 
@@ -99,7 +115,7 @@ const projects: ReelProject[] = projectData.map((project) => ({
   }
 
   .coil::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background-image: radial-gradient(
@@ -114,15 +130,27 @@ const projects: ReelProject[] = projectData.map((project) => ({
   }
 
   .coil::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
     background:
-      radial-gradient(1200px 700px at 24% 12%, rgba(255, 255, 255, 0.65), transparent 70%),
-      radial-gradient(1500px 900px at 78% 88%, rgba(28, 32, 42, 0.08), transparent 72%),
-      radial-gradient(900px 620px at 70% 30%, rgba(240, 240, 244, 0.4), transparent 75%);
+      radial-gradient(
+        1200px 700px at 24% 12%,
+        rgba(255, 255, 255, 0.65),
+        transparent 70%
+      ),
+      radial-gradient(
+        1500px 900px at 78% 88%,
+        rgba(28, 32, 42, 0.08),
+        transparent 72%
+      ),
+      radial-gradient(
+        900px 620px at 70% 30%,
+        rgba(240, 240, 244, 0.4),
+        transparent 75%
+      );
   }
 
   .coil:focus-visible {
@@ -244,8 +272,8 @@ const projects: ReelProject[] = projectData.map((project) => ({
 </style>
 
 <script>
-  import { mountReel } from './mount';
+  import { mountReel } from "./mount";
 
-  const section = document.querySelector<HTMLElement>('[data-coil]');
+  const section = document.querySelector<HTMLElement>("[data-coil]");
   if (section) mountReel(section);
 </script>

@@ -1,10 +1,10 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    environment: 'jsdom',
+    environment: "jsdom",
     globals: false,
-    setupFiles: ['src/tests/setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}']
-  }
+    setupFiles: ["src/tests/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
 });

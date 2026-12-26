@@ -48,12 +48,15 @@ export const dampValue = (
   current: number,
   target: number,
   dt: number,
-  omega: number
+  omega: number,
 ): number => target + (current - target) * Math.exp(-omega * dt);
 
-export const tileCenter = (col: number, row: number): { x: number; y: number } => ({
+export const tileCenter = (
+  col: number,
+  row: number,
+): { x: number; y: number } => ({
   x: (col - (COLS - 1) / 2) * STEP_X,
-  y: ((ROWS - 1) / 2 - row) * STEP_Y
+  y: ((ROWS - 1) / 2 - row) * STEP_Y,
 });
 
 export const tileDelay = (col: number, row: number): number =>
@@ -72,7 +75,7 @@ export interface TilePose {
 export const tileTransition = (
   fraction: number,
   col: number,
-  row: number
+  row: number,
 ): TilePose => {
   const delay = tileDelay(col, row);
   const local = clamp(fraction * 1.48 - delay, 0, 1);
@@ -85,7 +88,7 @@ export const tileTransition = (
     rotX: arc * (row - 1) * 0.12,
     z: arc * (0.65 + row * 0.12),
     offsetX: arc * 0.12 * (col - (COLS - 1) / 2),
-    offsetY: arc * 0.12 * (row - 1)
+    offsetY: arc * 0.12 * (row - 1),
   };
 };
 
@@ -101,7 +104,7 @@ export const stepSpring = (
   velocity: number,
   dt: number,
   omega: number,
-  capped: boolean
+  capped: boolean,
 ): SpringState => {
   const offset = phase - target;
   const decay = Math.exp(-omega * dt);
@@ -123,14 +126,13 @@ export const stepSpring = (
 export const settledSpring = (
   phase: number,
   target: number,
-  velocity: number
-): boolean =>
-  Math.abs(phase - target) < 0.0001 && Math.abs(velocity) < 0.0005;
+  velocity: number,
+): boolean => Math.abs(phase - target) < 0.0001 && Math.abs(velocity) < 0.0005;
 
 export const wheelStep = (
   deltaY: number,
   deltaX: number,
-  deltaMode: number
+  deltaMode: number,
 ): number => {
   let d = Math.abs(deltaY) >= Math.abs(deltaX) ? deltaY : deltaX;
   if (deltaMode === 1) d *= 33;
@@ -143,11 +145,9 @@ export const dragTarget = (
   dx: number,
   dy: number,
   vw: number,
-  vh: number
+  vh: number,
 ): number =>
-  dragStart -
-  dx / Math.max(220, vw * 0.42) +
-  dy / Math.max(250, vh * 0.6);
+  dragStart - dx / Math.max(220, vw * 0.42) + dy / Math.max(250, vh * 0.6);
 
 export const fitDistance = (aspect: number): number => {
   const t = Math.tan(((CAM_FOV / 2) * Math.PI) / 180);
@@ -166,78 +166,78 @@ export const snapTarget = (target: number): number => Math.round(target);
 
 export const wallRotation = (
   pointerX: number,
-  pointerY: number
+  pointerY: number,
 ): { x: number; y: number; z: number } => ({
   x: -0.09 + pointerY * 0.065,
   y: -0.19 + pointerX * 0.11,
-  z: -0.045
+  z: -0.045,
 });
 
 export const counterText = (index: number, total: number): string =>
-  `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
 export const ariaText = (
   project: HingeProject,
   index: number,
-  total: number
+  total: number,
 ): string =>
   `Project ${index + 1} of ${total}: ${project.name} — ${project.category}. ${project.description}`;
 
 const COVER_STYLES = [
   {
-    bg: '#202b27',
-    ink: '#f2efe4',
-    soft: '#8fa39a',
-    accent: '#c9a15e',
-    artA: '#51645b',
-    artB: '#2c423b'
+    bg: "#202b27",
+    ink: "#f2efe4",
+    soft: "#8fa39a",
+    accent: "#c9a15e",
+    artA: "#51645b",
+    artB: "#2c423b",
   },
   {
-    bg: '#13181c',
-    ink: '#e8f0f2',
-    soft: '#6d8b96',
-    accent: '#7ec6d8',
-    artA: '#1e5b68',
-    artB: '#0d2329'
+    bg: "#13181c",
+    ink: "#e8f0f2",
+    soft: "#6d8b96",
+    accent: "#7ec6d8",
+    artA: "#1e5b68",
+    artB: "#0d2329",
   },
   {
-    bg: '#141210',
-    ink: '#f4ede2',
-    soft: '#9a8f80',
-    accent: '#d84a2b',
-    artA: '#8a3423',
-    artB: '#2b1410'
+    bg: "#141210",
+    ink: "#f4ede2",
+    soft: "#9a8f80",
+    accent: "#d84a2b",
+    artA: "#8a3423",
+    artB: "#2b1410",
   },
   {
-    bg: '#1b1822',
-    ink: '#efeaf6',
-    soft: '#8b7fa3',
-    accent: '#6a4bd8',
-    artA: '#4a34a0',
-    artB: '#150f2c'
+    bg: "#1b1822",
+    ink: "#efeaf6",
+    soft: "#8b7fa3",
+    accent: "#6a4bd8",
+    artA: "#4a34a0",
+    artB: "#150f2c",
   },
   {
-    bg: '#241c14',
-    ink: '#f6ecd9',
-    soft: '#9d8d76',
-    accent: '#a5602f',
-    artA: '#7a4a24',
-    artB: '#2e2013'
+    bg: "#241c14",
+    ink: "#f6ecd9",
+    soft: "#9d8d76",
+    accent: "#a5602f",
+    artA: "#7a4a24",
+    artB: "#2e2013",
   },
   {
-    bg: '#171d14',
-    ink: '#eef0e2',
-    soft: '#8b9479',
-    accent: '#3f6b32',
-    artA: '#2f5426',
-    artB: '#0d1409'
-  }
+    bg: "#171d14",
+    ink: "#eef0e2",
+    soft: "#8b9479",
+    accent: "#3f6b32",
+    artA: "#2f5426",
+    artB: "#0d1409",
+  },
 ];
 
 const wrapLines = (text: string, max: number): string[] => {
-  const words = text.split(' ');
+  const words = text.split(" ");
   const lines: string[] = [];
-  let line = '';
+  let line = "";
   for (const word of words) {
     const next = line ? `${line} ${word}` : word;
     if (next.length > max && line) {
@@ -254,24 +254,24 @@ const wrapLines = (text: string, max: number): string[] => {
 export const buildProjectCanvas = (
   project: HingeProject,
   i: number,
-  doc: Document = document
+  doc: Document = document,
 ): HTMLCanvasElement | null => {
-  const canvas = doc.createElement('canvas');
+  const canvas = doc.createElement("canvas");
   canvas.width = PHOTO_W;
   canvas.height = PHOTO_H;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const style = COVER_STYLES[i % COVER_STYLES.length];
   ctx.fillStyle = style.bg;
   ctx.fillRect(0, 0, PHOTO_W, PHOTO_H);
   ctx.fillStyle = style.ink;
-  ctx.font = '700 34px Inter, Arial, sans-serif';
+  ctx.font = "700 34px Inter, Arial, sans-serif";
   ctx.fillText(project.name, 72, 92);
-  ctx.font = '400 18px Inter, Arial, sans-serif';
+  ctx.font = "400 18px Inter, Arial, sans-serif";
   ctx.fillStyle = style.soft;
-  ctx.textAlign = 'right';
+  ctx.textAlign = "right";
   ctx.fillText(project.category.toUpperCase(), PHOTO_W - 72, 92);
-  ctx.textAlign = 'left';
+  ctx.textAlign = "left";
   ctx.strokeStyle = style.soft;
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -296,17 +296,17 @@ export const buildProjectCanvas = (
   ctx.lineTo(1020, 340);
   ctx.stroke();
   ctx.fillStyle = style.ink;
-  ctx.font = '800 150px Inter, Arial, sans-serif';
+  ctx.font = "800 150px Inter, Arial, sans-serif";
   ctx.fillText(project.name, 60, 520);
   ctx.fillStyle = style.soft;
-  ctx.font = '400 28px Inter, Arial, sans-serif';
+  ctx.font = "400 28px Inter, Arial, sans-serif";
   const lines = wrapLines(project.description, 34);
   lines.forEach((line, li) => {
     ctx.fillText(line, 64, 590 + li * 44);
   });
-  ctx.font = '400 16px Inter, Arial, sans-serif';
-  ctx.textAlign = 'right';
-  ctx.fillText('HINGE', PHOTO_W - 72, 762);
-  ctx.textAlign = 'left';
+  ctx.font = "400 16px Inter, Arial, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("HINGE", PHOTO_W - 72, 762);
+  ctx.textAlign = "left";
   return canvas;
 };

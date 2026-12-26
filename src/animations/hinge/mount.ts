@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from "three";
 import {
   ariaText,
   buildProjectCanvas,
@@ -38,8 +38,8 @@ import {
   tileTransition,
   wallRotation,
   wheelStep,
-  type HingeProject
-} from './engine';
+  type HingeProject,
+} from "./engine";
 
 interface HingeTileRecord {
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.Material[]>;
@@ -51,7 +51,7 @@ interface HingeTileRecord {
 
 const readProjects = (section: HTMLElement): HingeProject[] => {
   const el = section.querySelector<HTMLScriptElement>(
-    'script[type="application/json"][data-hinge-projects]'
+    'script[type="application/json"][data-hinge-projects]',
   );
   if (!el || !el.textContent) return [];
   try {
@@ -86,40 +86,44 @@ export interface MountResult {
 
 export const mountHinge = (section: HTMLElement): MountResult | null => {
   if (section.dataset.hingeInit) return null;
-  section.dataset.hingeInit = 'true';
+  section.dataset.hingeInit = "true";
 
-  const canvas = section.querySelector<HTMLCanvasElement>('[data-hinge-canvas]');
-  const nameEl = section.querySelector<HTMLElement>('[data-hinge-name]');
-  const counterEl = section.querySelector<HTMLElement>('[data-hinge-counter]');
-  const liveEl = section.querySelector<HTMLElement>('[data-hinge-live]');
-  const hintEl = section.querySelector<HTMLElement>('[data-hinge-hint]');
-  const prevBtn = section.querySelector<HTMLButtonElement>('[data-hinge-prev]');
-  const nextBtn = section.querySelector<HTMLButtonElement>('[data-hinge-next]');
-  const playBtn = section.querySelector<HTMLButtonElement>('[data-hinge-play]');
-  const fallbackBox = section.querySelector<HTMLElement>('[data-hinge-fallback]');
+  const canvas = section.querySelector<HTMLCanvasElement>(
+    "[data-hinge-canvas]",
+  );
+  const nameEl = section.querySelector<HTMLElement>("[data-hinge-name]");
+  const counterEl = section.querySelector<HTMLElement>("[data-hinge-counter]");
+  const liveEl = section.querySelector<HTMLElement>("[data-hinge-live]");
+  const hintEl = section.querySelector<HTMLElement>("[data-hinge-hint]");
+  const prevBtn = section.querySelector<HTMLButtonElement>("[data-hinge-prev]");
+  const nextBtn = section.querySelector<HTMLButtonElement>("[data-hinge-next]");
+  const playBtn = section.querySelector<HTMLButtonElement>("[data-hinge-play]");
+  const fallbackBox = section.querySelector<HTMLElement>(
+    "[data-hinge-fallback]",
+  );
   const fallbackImg = fallbackBox?.querySelector<HTMLImageElement>(
-    '[data-hinge-fallback-img]'
+    "[data-hinge-fallback-img]",
   );
   const fallbackName = fallbackBox?.querySelector<HTMLElement>(
-    '[data-hinge-fallback-name]'
+    "[data-hinge-fallback-name]",
   );
 
   const projects = readProjects(section);
   const n = projects.length;
   if (!canvas || n === 0) return null;
 
-  const gallery = new URLSearchParams(window.location.search).has('gallery');
-  if (gallery && hintEl) hintEl.style.display = 'none';
+  const gallery = new URLSearchParams(window.location.search).has("gallery");
+  if (gallery && hintEl) hintEl.style.display = "none";
 
-  fallbackImg?.addEventListener('error', () => {
-    if (fallbackImg.dataset.hingeArt === 'true') return;
-    fallbackImg.dataset.hingeArt = 'true';
+  fallbackImg?.addEventListener("error", () => {
+    if (fallbackImg.dataset.hingeArt === "true") return;
+    fallbackImg.dataset.hingeArt = "true";
     const idxShown = shownIdx >= 0 ? shownIdx : 0;
     const art = buildProjectCanvas(projects[idxShown], idxShown, document);
-    if (art) fallbackImg.src = art.toDataURL('image/webp');
+    if (art) fallbackImg.src = art.toDataURL("image/webp");
   });
 
-  const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const reduced = () => reducedQuery.matches;
 
   const disposables: Array<{ dispose: () => void }> = [];
@@ -160,7 +164,11 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
   const wallGroup = new THREE.Group();
   scene.add(wallGroup);
 
-  const hemisphere = new THREE.HemisphereLight(HEMI_SKY, HEMI_GROUND, HEMI_INTENSITY);
+  const hemisphere = new THREE.HemisphereLight(
+    HEMI_SKY,
+    HEMI_GROUND,
+    HEMI_INTENSITY,
+  );
   const keyLight = new THREE.DirectionalLight(KEY_INTENSITY);
   keyLight.position.set(KEY_POSITION[0], KEY_POSITION[1], KEY_POSITION[2]);
   scene.add(hemisphere, keyLight);
@@ -169,25 +177,34 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     new THREE.MeshStandardMaterial({
       color: SIDE_COLOR,
       roughness: SIDE_ROUGHNESS,
-      metalness: SIDE_METALNESS
-    })
+      metalness: SIDE_METALNESS,
+    }),
   );
-  const sideMaterials = [sideMaterial, sideMaterial, sideMaterial, sideMaterial];
+  const sideMaterials = [
+    sideMaterial,
+    sideMaterial,
+    sideMaterial,
+    sideMaterial,
+  ];
 
   const tiles: HingeTileRecord[] = [];
   for (let col = 0; col < COLS; col++) {
     for (let row = 0; row < ROWS; row++) {
       const geometry = track(new THREE.BoxGeometry(TILE_W, TILE_H, TILE_D));
       cropTileUVs(geometry, col, row);
-      const front = track(new THREE.MeshBasicMaterial({ map: null, visible: false }));
-      const back = track(new THREE.MeshBasicMaterial({ map: null, visible: false }));
+      const front = track(
+        new THREE.MeshBasicMaterial({ map: null, visible: false }),
+      );
+      const back = track(
+        new THREE.MeshBasicMaterial({ map: null, visible: false }),
+      );
       const mesh = new THREE.Mesh(geometry, [
         sideMaterials[0],
         sideMaterials[1],
         sideMaterials[2],
         sideMaterials[3],
         front,
-        back
+        back,
       ]);
       const center = tileCenter(col, row);
       mesh.position.set(center.x, center.y, 0);
@@ -227,7 +244,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
         canvas,
         alpha: true,
         antialias: true,
-        powerPreference: 'high-performance'
+        powerPreference: "high-performance",
       });
       if (candidate.getContext()) {
         disposables.push(candidate);
@@ -246,14 +263,14 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     renderer.setClearColor(0x000000, 0);
   } else {
     fallbackMode = true;
-    canvas.setAttribute('hidden', '');
-    if (hintEl) hintEl.style.display = 'none';
-    if (fallbackBox) fallbackBox.removeAttribute('hidden');
+    canvas.setAttribute("hidden", "");
+    if (hintEl) hintEl.style.display = "none";
+    if (fallbackBox) fallbackBox.removeAttribute("hidden");
   }
 
   if (!fallbackMode) {
     const loader = new THREE.TextureLoader();
-    loader.setCrossOrigin('anonymous');
+    loader.setCrossOrigin("anonymous");
     projects.forEach((project, i) => {
       loader.load(
         sameOriginAsset(project.image),
@@ -272,7 +289,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
             textures[i] = tex;
             onTextureSettled();
           }
-        }
+        },
       );
     });
   }
@@ -294,17 +311,17 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     if (nameEl) nameEl.textContent = project.name;
     if (counterEl) counterEl.textContent = counterText(idx, n);
     canvas.setAttribute(
-      'aria-label',
-      `Interactive folding portfolio wall. ${ariaText(project, idx, n)}`
+      "aria-label",
+      `Interactive folding portfolio wall. ${ariaText(project, idx, n)}`,
     );
     if (liveEl) liveEl.textContent = ariaText(project, idx, n);
     if (fallbackName) {
       fallbackName.textContent = `${project.name} — ${project.category}`;
     }
     if (fallbackImg) {
-      if (fallbackImg.dataset.hingeArt === 'true') {
+      if (fallbackImg.dataset.hingeArt === "true") {
         const art = buildProjectCanvas(project, idx, document);
-        if (art) fallbackImg.src = art.toDataURL('image/webp');
+        if (art) fallbackImg.src = art.toDataURL("image/webp");
       } else {
         fallbackImg.src = project.image;
       }
@@ -315,7 +332,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     pageVisible && inView && externalActive !== false && !paused;
 
   const emitState = () => {
-    section.dataset.hingeState = isRunning() ? 'running' : 'paused';
+    section.dataset.hingeState = isRunning() ? "running" : "paused";
   };
 
   const update = (dt: number, now: number): boolean => {
@@ -380,7 +397,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
       raycaster.setFromCamera(pointerNdc, camera);
       const hits = raycaster.intersectObjects(
         tiles.map((tile) => tile.mesh),
-        false
+        false,
       );
       if (hits.length > 0) {
         const hit = hits[0].object as THREE.Mesh;
@@ -408,7 +425,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
       tile.mesh.position.set(
         center.x + pose.offsetX,
         center.y + pose.offsetY,
-        pose.z + lift
+        pose.z + lift,
       );
       tile.mesh.rotation.set(pose.rotX + tiltX, pose.rotY, tiltZ);
     }
@@ -473,12 +490,12 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
   const setPaused = (next: boolean) => {
     paused = next;
     if (playBtn) {
-      playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      playBtn.setAttribute("aria-pressed", paused ? "true" : "false");
       playBtn.setAttribute(
-        'aria-label',
-        paused ? 'Play animation' : 'Pause animation'
+        "aria-label",
+        paused ? "Play animation" : "Pause animation",
       );
-      playBtn.dataset.hingePaused = paused ? 'true' : 'false';
+      playBtn.dataset.hingePaused = paused ? "true" : "false";
     }
     kick();
   };
@@ -486,23 +503,23 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
   const onPrevClick = () => navigate(-1);
   const onNextClick = () => navigate(1);
   const onPlayClick = () => setPaused(!paused);
-  prevBtn?.addEventListener('click', onPrevClick);
-  nextBtn?.addEventListener('click', onNextClick);
-  playBtn?.addEventListener('click', onPlayClick);
+  prevBtn?.addEventListener("click", onPrevClick);
+  nextBtn?.addEventListener("click", onNextClick);
+  playBtn?.addEventListener("click", onPlayClick);
 
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
       navigate(1);
-    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       e.preventDefault();
       navigate(-1);
-    } else if (e.key === 'Home') {
+    } else if (e.key === "Home") {
       e.preventDefault();
       goHome();
     }
   };
-  section.addEventListener('keydown', onKeyDown);
+  section.addEventListener("keydown", onKeyDown);
 
   const onWheel = (e: WheelEvent) => {
     if (paused) return;
@@ -511,7 +528,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     lastInputAt = performance.now();
     kick();
   };
-  section.addEventListener('wheel', onWheel, { passive: false });
+  section.addEventListener("wheel", onWheel, { passive: false });
 
   const raycaster = new THREE.Raycaster();
   const pointerNdc = new THREE.Vector2();
@@ -523,7 +540,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     const h = Math.max(pointerRect.height, 1);
     pointerNdc.set(
       ((e.clientX - pointerRect.left) / w) * 2 - 1,
-      -((e.clientY - pointerRect.top) / h) * 2 + 1
+      -((e.clientY - pointerRect.top) / h) * 2 + 1,
     );
   };
 
@@ -544,11 +561,13 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
       if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
       dragging = true;
       canvas.setPointerCapture(e.pointerId);
-      section.dataset.hingeGrabbing = 'true';
+      section.dataset.hingeGrabbing = "true";
     }
     lastInputAt = performance.now();
     if (reduced()) {
-      target = snapTarget(dragTarget(dragStartPhase, dx, dy, rect.width, rect.height));
+      target = snapTarget(
+        dragTarget(dragStartPhase, dx, dy, rect.width, rect.height),
+      );
       phase = target;
     } else {
       target = dragTarget(dragStartPhase, dx, dy, rect.width, rect.height);
@@ -608,11 +627,11 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     kick();
   };
 
-  canvas.addEventListener('pointerdown', onPointerDown);
-  canvas.addEventListener('pointermove', onPointerMove);
-  canvas.addEventListener('pointerup', onPointerUp);
-  canvas.addEventListener('pointercancel', onPointerCancel);
-  canvas.addEventListener('pointerleave', onPointerLeave);
+  canvas.addEventListener("pointerdown", onPointerDown);
+  canvas.addEventListener("pointermove", onPointerMove);
+  canvas.addEventListener("pointerup", onPointerUp);
+  canvas.addEventListener("pointercancel", onPointerCancel);
+  canvas.addEventListener("pointerleave", onPointerLeave);
 
   const onReducedChange = () => {
     if (reduced()) {
@@ -621,7 +640,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     }
     kick();
   };
-  reducedQuery.addEventListener('change', onReducedChange);
+  reducedQuery.addEventListener("change", onReducedChange);
 
   const resizeObserver = new ResizeObserver(refreshSize);
   resizeObserver.observe(canvas);
@@ -631,7 +650,7 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
       inView = entries.some((entry) => entry.isIntersecting);
       kick();
     },
-    { threshold: 0, rootMargin: '-48px 0px -48px 0px' }
+    { threshold: 0, rootMargin: "-48px 0px -48px 0px" },
   );
   observer.observe(section);
 
@@ -639,27 +658,30 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
     pageVisible = !document.hidden;
     kick();
   };
-  document.addEventListener('visibilitychange', onVisibility);
+  document.addEventListener("visibilitychange", onVisibility);
 
   const onMessage = (e: MessageEvent) => {
     if (e.origin !== window.location.origin) return;
     const data: unknown = e.data;
-    if (!data || typeof data !== 'object') return;
+    if (!data || typeof data !== "object") return;
     const msg = data as { type?: string; active?: boolean };
-    if (msg.type === 'hinge:active' && typeof msg.active === 'boolean') {
+    if (msg.type === "hinge:active" && typeof msg.active === "boolean") {
       externalActive = msg.active;
-    } else if (msg.type === 'still-active') {
+    } else if (msg.type === "still-active") {
       externalActive = true;
     } else {
       return;
     }
     kick();
   };
-  window.addEventListener('message', onMessage);
+  window.addEventListener("message", onMessage);
 
   if (window.parent !== window) {
     try {
-      window.parent.postMessage({ type: 'website-ready', gallery }, window.location.origin);
+      window.parent.postMessage(
+        { type: "website-ready", gallery },
+        window.location.origin,
+      );
     } catch {
       void 0;
     }
@@ -675,20 +697,20 @@ export const mountHinge = (section: HTMLElement): MountResult | null => {
       stopTick();
       resizeObserver.disconnect();
       observer.disconnect();
-      section.removeEventListener('keydown', onKeyDown);
-      section.removeEventListener('wheel', onWheel);
-      prevBtn?.removeEventListener('click', onPrevClick);
-      nextBtn?.removeEventListener('click', onNextClick);
-      playBtn?.removeEventListener('click', onPlayClick);
-      canvas.removeEventListener('pointerdown', onPointerDown);
-      canvas.removeEventListener('pointermove', onPointerMove);
-      canvas.removeEventListener('pointerup', onPointerUp);
-      canvas.removeEventListener('pointercancel', onPointerCancel);
-      canvas.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('message', onMessage);
-      reducedQuery.removeEventListener('change', onReducedChange);
+      section.removeEventListener("keydown", onKeyDown);
+      section.removeEventListener("wheel", onWheel);
+      prevBtn?.removeEventListener("click", onPrevClick);
+      nextBtn?.removeEventListener("click", onNextClick);
+      playBtn?.removeEventListener("click", onPlayClick);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointercancel", onPointerCancel);
+      canvas.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("message", onMessage);
+      reducedQuery.removeEventListener("change", onReducedChange);
       for (const item of disposables) item.dispose();
-    }
+    },
   };
 };

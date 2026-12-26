@@ -10,7 +10,9 @@
     "deploy": "pnpm build && pnpm gh-pages -d dist/",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "assets:optimize": "node scripts/optimize-assets.mjs"
+    "assets:optimize": "node scripts/optimize-assets.mjs",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "dependencies": {
     "@astrojs/react": "7.0.1",
@@ -33,6 +35,8 @@
     "@types/three": "0.187.0",
     "@vitejs/plugin-react": "6.2.1",
     "gh-pages": "6.3.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "5.9.3"
   }
 }

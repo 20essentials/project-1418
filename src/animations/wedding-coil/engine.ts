@@ -52,7 +52,7 @@ export const computeLayout = (vw: number, vh: number): ReelLayout => {
     radius: 7.4 * f,
     depth,
     pitch: 0.52 * scale,
-    frontFraction
+    frontFraction,
   };
 };
 
@@ -70,7 +70,7 @@ export const cardTransform = (
   phase: number,
   layout: ReelLayout,
   n: number,
-  lean = 0
+  lean = 0,
 ): CardTransform => {
   const rel = wrapRel(i - phase, n);
   const theta = rel * STEP;
@@ -79,7 +79,7 @@ export const cardTransform = (
   const z = Math.cos(theta) * layout.depth - Z_OFFSET;
   const rotY = Math.atan2(
     layout.depth * Math.sin(theta),
-    layout.radius * Math.cos(theta)
+    layout.radius * Math.cos(theta),
   );
   const rotX = rel * -0.01 + lean;
   const visible = Math.cos(rotY) > 0.03;
@@ -91,13 +91,13 @@ export const clampDt = (dt: number): number => Math.min(Math.max(dt, 0), 0.05);
 export const smoothPhase = (
   phase: number,
   target: number,
-  dt: number
+  dt: number,
 ): number => phase + (target - phase) * (1 - Math.exp(-13 * dt));
 
 export const wheelImpulse = (
   dy: number,
   dx: number,
-  deltaMode: number
+  deltaMode: number,
 ): number => {
   const d = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
   const v = deltaMode === 1 ? d * 33 : d;

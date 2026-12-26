@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
   wrapRel,
   computeLayout,
@@ -12,19 +12,19 @@ import {
   PLANE_ASPECT,
   STEP,
   BEND_BASE,
-  BEND_RANGE
-} from '../../animations/wedding-coil/engine';
+  BEND_RANGE,
+} from "../../animations/wedding-coil/engine";
 
 const project = {
-  name: 'Villa al tramonto',
-  category: 'Destination wedding',
-  description: 'La villa si accende al calar del buio.',
-  image: '/assets/wedding-coil/villa-tramonto.avif',
-  link: '#galleria'
+  name: "Villa al tramonto",
+  category: "Destination wedding",
+  description: "La villa si accende al calar del buio.",
+  image: "/assets/wedding-coil/villa-tramonto.avif",
+  link: "#galleria",
 };
 
-describe('wedding coil geometry', () => {
-  it('uses the wider spiral step and keeps the front card at 37% of desktop width', () => {
+describe("wedding coil geometry", () => {
+  it("uses the wider spiral step and keeps the front card at 37% of desktop width", () => {
     expect(STEP).toBeCloseTo(0.95, 10);
     const layout = computeLayout(1440, 900);
     const camDist = 8.1 - (layout.depth - 0.28);
@@ -35,7 +35,7 @@ describe('wedding coil geometry', () => {
     expect(layout.pitch).toBeCloseTo(0.52 * layout.scale, 6);
   });
 
-  it('wraps relative indices around the closed loop', () => {
+  it("wraps relative indices around the closed loop", () => {
     for (let p = -12; p <= 12; p += 0.25) {
       const rel = wrapRel(0 - p, 8);
       expect(rel).toBeGreaterThanOrEqual(-4);
@@ -43,7 +43,7 @@ describe('wedding coil geometry', () => {
     }
   });
 
-  it('centers the first card and mirrors the last one', () => {
+  it("centers the first card and mirrors the last one", () => {
     const layout = computeLayout(1440, 900);
     const first = cardTransform(0, 0, layout, 8);
     const last = cardTransform(7, 0, layout, 8);
@@ -52,10 +52,13 @@ describe('wedding coil geometry', () => {
     expect(Math.abs(first.rotY)).toBeLessThan(1e-9);
     expect(last.x).toBeLessThan(0);
     expect(last.y).toBeLessThan(0);
-    expect(cardTransform(3, 8, layout, 8).x).toBeCloseTo(cardTransform(3, 0, layout, 8).x, 9);
+    expect(cardTransform(3, 8, layout, 8).x).toBeCloseTo(
+      cardTransform(3, 0, layout, 8).x,
+      9,
+    );
   });
 
-  it('places the next card using the 0.95 step', () => {
+  it("places the next card using the 0.95 step", () => {
     const layout = computeLayout(1440, 900);
     const t = cardTransform(1, 0, layout, 8);
     const theta = STEP;
@@ -65,8 +68,8 @@ describe('wedding coil geometry', () => {
   });
 });
 
-describe('wedding coil motion', () => {
-  it('clamps the frame delta and smooths the phase', () => {
+describe("wedding coil motion", () => {
+  it("clamps the frame delta and smooths the phase", () => {
     expect(clampDt(2)).toBe(0.05);
     expect(clampDt(-1)).toBe(0);
     let phase = 0;
@@ -74,17 +77,17 @@ describe('wedding coil motion', () => {
     expect(Math.abs(phase - 7)).toBeLessThan(0.01);
   });
 
-  it('limits lean and bend responses', () => {
+  it("limits lean and bend responses", () => {
     expect(Math.abs(leanFromVelocity(50))).toBeCloseTo(0.15);
     expect(bendTarget(0)).toBeCloseTo(BEND_BASE);
     expect(bendTarget(5)).toBeCloseTo(BEND_BASE + BEND_RANGE);
   });
 
-  it('wraps the active index and builds Italian aria text', () => {
+  it("wraps the active index and builds Italian aria text", () => {
     expect(modIndex(-1, 8)).toBe(7);
     expect(PLANE_ASPECT).toBeCloseTo(2.38 / 1.5771, 10);
     const text = ariaText(project);
-    expect(text).toContain('Villa al tramonto');
-    expect(text).toContain('Destination wedding');
+    expect(text).toContain("Villa al tramonto");
+    expect(text).toContain("Destination wedding");
   });
 });
