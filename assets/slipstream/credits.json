@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "shibuya-scramble",
+    "title": "Tokyo Shibuya Scramble Crossing 2018-10-09.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ATokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg",
+    "artist": "Benh LIEU SONG (Flickr)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fetchedWidth": 1920,
+    "bytes": 701374,
+    "aspect": 1.5
+  },
+  {
+    "slug": "shinjuku-street",
+    "title": "Shinjuku - Shinjuku258.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AShinjuku_-_Shinjuku258.jpg",
+    "artist": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fetchedWidth": 1280,
+    "bytes": 501250,
+    "aspect": 0.75
+  },
+  {
+    "slug": "dotonbori-canal",
+    "title": "Dotonbori, Osaka, at night, November 2016.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ADotonbori%2C_Osaka%2C_at_night%2C_November_2016.jpg",
+    "artist": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fetchedWidth": 1280,
+    "bytes": 568769,
+    "aspect": 0.8172
+  },
+  {
+    "slug": "shinjuku-crossing",
+    "title": "2024-10-20 Shinjuku at night 5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3A2024-10-20_Shinjuku_at_night_5.jpg",
+    "artist": "Alexkom000",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "fetchedWidth": 1920,
+    "bytes": 655700,
+    "aspect": 1.5001
+  },
+  {
+    "slug": "dotonbori-umbrellas",
+    "title": "People with transparent umbrellas in Dōtonbori, Osaka, 2016.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3APeople_with_transparent_umbrellas_in_D%C5%8Dtonbori%2C_Osaka%2C_2016.jpg",
+    "artist": "DimiTalen",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fetchedWidth": 1280,
+    "bytes": 511727,
+    "aspect": 0.665
+  },
+  {
+    "slug": "shibuya-stream",
+    "title": "Shibuya scramble av night from Stream.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AShibuya_scramble_av_night_from_Stream.jpg",
+    "artist": "Syced",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fetchedWidth": 1920,
+    "bytes": 774616,
+    "aspect": 1.3281
+  },
+  {
+    "slug": "dotonbori-neon",
+    "title": "Neon Signs in Dotonbori, Osaka 20190415 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3ANeon_Signs_in_Dotonbori%2C_Osaka_20190415_1.jpg",
+    "artist": "DXR",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fetchedWidth": 1280,
+    "bytes": 763632,
+    "aspect": 0.7095
+  },
+  {
+    "slug": "shinjuku-taxi",
+    "title": "Green and yellow taxi at night in Yasukuni-dori Avenue, Shinjuku, Tokyo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File%3AGreen_and_yellow_taxi_at_night_in_Yasukuni-dori_Avenue%2C_Shinjuku%2C_Tokyo.jpg",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fetchedWidth": 1920,
+    "bytes": 1089254,
+    "aspect": 1.3332
+  }
+]
