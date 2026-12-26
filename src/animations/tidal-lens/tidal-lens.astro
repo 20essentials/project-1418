@@ -1,0 +1,232 @@
+---
+import { baseUrl } from "@/utils/functions";
+
+const src = baseUrl("/assets/tidal-lens/photo.avif").toString();
+---
+
+<section
+  class="tidal-stage"
+  data-tidal
+  data-tidal-src={src}
+  tabindex="0"
+  role="group"
+  aria-label="Interactive before/after lens: move the pointer, drag or use the arrow keys to explore the photo. The lens reveals the image in colour."
+>
+  <canvas class="tidal-canvas" data-tidal-canvas aria-hidden="true"></canvas>
+
+  <div class="tidal-fallback" data-tidal-fallback aria-hidden="true">
+    <img
+      class="tidal-photo tidal-photo-before"
+      src={src}
+      alt=""
+      width="1600"
+      height="1066"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      draggable="false"
+    />
+    <img
+      class="tidal-photo tidal-photo-after"
+      data-tidal-after
+      src={src}
+      alt=""
+      width="1600"
+      height="1066"
+      loading="eager"
+      fetchpriority="low"
+      decoding="async"
+      draggable="false"
+    />
+  </div>
+
+  <div class="tidal-controls" data-tidal-controls>
+    <label class="tidal-label" for="tidal-diameter">
+      Diameter
+    </label>
+    <input
+      id="tidal-diameter"
+      data-tidal-diameter
+      class="tidal-range"
+      type="range"
+      min="12"
+      max="55"
+      step="1"
+      value="30"
+      aria-label="Lens diameter"
+    />
+    <button
+      type="button"
+      data-tidal-lock
+      class="tidal-lock"
+      aria-pressed="false"
+    >
+      Lock position
+    </button>
+  </div>
+</section>
+
+<style is:global>
+  :root:has([data-tidal]),
+  body:has([data-tidal]) {
+    background: #000;
+    overflow: hidden;
+  }
+
+  .tidal-stage {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    cursor: crosshair;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tidal-stage:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline-offset: -4px;
+  }
+
+  .tidal-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tidal-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .tidal-photo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .tidal-photo-before {
+    filter: grayscale(1);
+  }
+
+  .tidal-stage[data-mode="webgl"] .tidal-fallback {
+    display: none;
+  }
+
+  .tidal-stage[data-mode="css"] .tidal-canvas {
+    display: none;
+  }
+
+  .tidal-controls {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.625rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  .tidal-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .tidal-range {
+    width: 7rem;
+    height: 0.25rem;
+    cursor: pointer;
+    accent-color: #fff;
+  }
+
+  .tidal-lock {
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    font: inherit;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .tidal-lock:hover,
+  .tidal-lock[aria-pressed="true"] {
+    color: #fff;
+  }
+
+  .tidal-lock[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  @media (min-width: 640px) {
+    .tidal-controls {
+      gap: 1.25rem;
+    }
+
+    .tidal-range {
+      width: 10rem;
+    }
+
+    .tidal-label,
+    .tidal-lock {
+      font-size: 0.65rem;
+    }
+  }
+</style>
+
+<script>
+  import { mountTidalLens } from "./mount";
+
+  let cleanup: (() => void) | null = null;
+
+  const boot = () => {
+    cleanup?.();
+    cleanup = null;
+    const section = document.querySelector<HTMLElement>("[data-tidal]");
+    if (!section) return;
+    cleanup = mountTidalLens(section)?.destroy ?? null;
+  };
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      cleanup?.();
+      cleanup = null;
+    },
+    { once: true },
+  );
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+</script>
