@@ -1,0 +1,292 @@
+---
+import { FallbackGrid } from "./fallback-grid";
+import { baseUrl } from "@/utils/functions";
+import type { SlipstreamPhoto } from "./engine";
+
+const photos: SlipstreamPhoto[] = [
+  {
+    file: "shibuya-scramble.avif",
+    image: baseUrl("/assets/slipstream/shibuya-scramble.avif").toString(),
+    alt: "Blurred pedestrians crossing the neon-lit Shibuya Scramble Crossing at night.",
+    width: 1920,
+    height: 1280,
+  },
+  {
+    file: "shinjuku-street.avif",
+    image: baseUrl("/assets/slipstream/shinjuku-street.avif").toString(),
+    alt: "A narrow Shinjuku street glowing with vertical neon signs at night.",
+    width: 1280,
+    height: 1708,
+  },
+  {
+    file: "dotonbori-canal.avif",
+    image: baseUrl("/assets/slipstream/dotonbori-canal.avif").toString(),
+    alt: "Colorful Dotonbori billboards reflecting in the Osaka canal at night.",
+    width: 1280,
+    height: 1566,
+  },
+  {
+    file: "shinjuku-crossing.avif",
+    image: baseUrl("/assets/slipstream/shinjuku-crossing.avif").toString(),
+    alt: "A busy Shinjuku crossing ringed by bright advertising screens at night.",
+    width: 1920,
+    height: 1280,
+  },
+  {
+    file: "dotonbori-umbrellas.avif",
+    image: baseUrl("/assets/slipstream/dotonbori-umbrellas.avif").toString(),
+    alt: "People holding transparent umbrellas in rainy Dotonbori, Osaka.",
+    width: 1280,
+    height: 1926,
+  },
+  {
+    file: "shibuya-stream.avif",
+    image: baseUrl("/assets/slipstream/shibuya-stream.avif").toString(),
+    alt: "A high view over the crowded Shibuya crossing glowing with screens at night.",
+    width: 1920,
+    height: 1446,
+  },
+  {
+    file: "dotonbori-neon.avif",
+    image: baseUrl("/assets/slipstream/dotonbori-neon.avif").toString(),
+    alt: "Neon signs over the Dotonbori canal reflecting on the water in Osaka.",
+    width: 1280,
+    height: 1804,
+  },
+  {
+    file: "shinjuku-taxi.avif",
+    image: baseUrl("/assets/slipstream/shinjuku-taxi.avif").toString(),
+    alt: "A green and yellow taxi passing neon-lit Shinjuku storefronts at night.",
+    width: 1920,
+    height: 1440,
+  },
+];
+---
+
+<section class="slipstream" data-slipstream>
+  <div
+    class="slipstream-stage"
+    data-slipstream-stage
+    role="region"
+    aria-roledescription="interactive animation"
+    aria-label="Street photographs of Japan at night"
+    aria-describedby="slipstream-help"
+    tabindex="0"
+  >
+    <div class="slipstream-frame" data-slipstream-frame>
+      <canvas
+        class="slipstream-canvas"
+        data-slipstream-canvas
+        role="img"
+        aria-label="Street photograph of Japan at night"
+      ></canvas>
+      <button
+        class="slipstream-inspect"
+        type="button"
+        data-slipstream-inspect
+        aria-label="Close photograph inspection"
+        tabindex="-1"
+        hidden
+      >
+        <img data-slipstream-inspect-img alt="" decoding="async" />
+      </button>
+    </div>
+    <p class="slipstream-sr" id="slipstream-help">
+      Scroll, drag or use the arrow keys to move through {photos.length} street
+      photographs of Japan at night. Press Enter or tap a photograph to inspect
+      it, then press Escape or tap again to return to the same spot.
+    </p>
+    <p class="slipstream-sr" data-slipstream-live aria-live="polite"></p>
+    <script
+      type="application/json"
+      data-slipstream-photos
+      set:html={JSON.stringify(photos)}
+    />
+  </div>
+  <FallbackGrid client:only="react" photos={photos} />
+</section>
+
+<style is:global>
+  :root:has([data-slipstream]),
+  body:has([data-slipstream]) {
+    background: #000;
+    overflow-x: clip;
+  }
+
+  .slipstream {
+    position: relative;
+    background: #000;
+    color: #f4f4f5;
+  }
+
+  .slipstream-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: #000;
+    outline: none;
+    touch-action: pan-y;
+  }
+
+  .slipstream-stage:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: -6px;
+  }
+
+  .slipstream-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .slipstream-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.6s ease;
+  }
+
+  .slipstream-frame[data-slipstream-ready] .slipstream-canvas {
+    opacity: 1;
+  }
+
+  .slipstream-frame[data-slipstream-dragging] .slipstream-canvas {
+    cursor: grabbing;
+  }
+
+  .slipstream-inspect {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.75rem, 2.4vw, 2rem);
+    border: 0;
+    border-radius: 0;
+    background: rgba(0, 0, 0, 0.96);
+    cursor: zoom-out;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .slipstream-inspect[hidden] {
+    display: none;
+  }
+
+  .slipstream-inspect img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 2px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  }
+
+  .slipstream-inspect:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.55);
+    outline-offset: -4px;
+  }
+
+  .slipstream-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .slipstream-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow-y: auto;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+    background: #000;
+  }
+
+  .slipstream-fallback-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    align-content: start;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slipstream-fallback-grid figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    background: #000;
+  }
+
+  .slipstream-fallback-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slipstream-canvas {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { mountSlipstream } from "./mount";
+
+  let cleanup: (() => void) | null = null;
+
+  const boot = () => {
+    cleanup?.();
+    cleanup = null;
+    const section = document.querySelector<HTMLElement>("[data-slipstream]");
+    if (!section) return;
+    cleanup = mountSlipstream(section)?.destroy ?? null;
+  };
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      cleanup?.();
+      cleanup = null;
+    },
+    { once: true },
+  );
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+</script>
