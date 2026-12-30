@@ -49,6 +49,24 @@ export const projects: CatalogProject[] = [
     ],
   },
   {
+    id: "kitchen-exposure",
+    title: "Kitchen Exposure",
+    category: "Kitchen renovations gallery",
+    description:
+      "A staggered wall of twelve kitchen renovations where the chosen photo lifts out of the grid and flies to a centered viewport-fitting frame.",
+    cover: baseUrl("/assets/kitchen-exposure/cover-desktop.avif").toString(),
+    link: baseUrl("/kitchen-exposure"),
+    keywords: [
+      "kitchen",
+      "renovations",
+      "gallery",
+      "photo wall",
+      "exposure",
+      "lightbox",
+      "staggered",
+    ],
+  },
+  {
     id: "tidal-lens",
     title: "Tidal Lens",
     category: "Interactive glass lens",
