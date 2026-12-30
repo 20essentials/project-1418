@@ -31,3 +31,4 @@ pnpm-lock.yaml
 .vscode/
 # test artifacts
 test-results/
+.screenshot/
