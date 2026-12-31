@@ -86,6 +86,16 @@ export const projects: CatalogProject[] = [
       "project-1421",
     ],
   },
+  {
+    id: "the-last-ferry",
+    title: "The Last Ferry",
+    category: "Illustrated page-turn story",
+    description:
+      "A four-spread night crossing told through city photographs and a tactile 24-strip page turn.",
+    cover: baseUrl("/assets/slipstream/dotonbori-canal.avif").toString(),
+    link: baseUrl("/the-last-ferry"),
+    keywords: ["book", "page turn", "ferry", "editorial", "story"],
+  },
 ];
 
 const normalize = (value: string): string => value.trim().toLowerCase();

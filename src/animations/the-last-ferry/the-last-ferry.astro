@@ -1,0 +1,596 @@
+---
+import { baseUrl } from "@/utils/functions";
+
+const spreads = [
+  {
+    images: [
+      {
+        src: baseUrl("/assets/slipstream/dotonbori-canal.avif").toString(),
+        alt: "Neon signs and their reflections over the Dotonbori canal at night.",
+      },
+      {
+        src: baseUrl("/assets/slipstream/shinjuku-street.avif").toString(),
+        alt: "A narrow Shinjuku street glowing with vertical neon signs at night.",
+      },
+    ],
+    chapter: "01 / Departure",
+    heading: "The last crossing",
+    passage:
+      "At the final bell, I stepped aboard. The quay slipped behind the bridge, and the river took the city lights with us.",
+  },
+  {
+    images: [
+      {
+        src: baseUrl("/assets/slipstream/dotonbori-umbrellas.avif").toString(),
+        alt: "People carrying clear umbrellas through rainy Dotonbori at night.",
+      },
+      {
+        src: baseUrl("/assets/slipstream/shinjuku-taxi.avif").toString(),
+        alt: "A green and yellow taxi passing a Shinjuku storefront after rain.",
+      },
+    ],
+    chapter: "02 / Rain",
+    heading: "After the rain",
+    passage:
+      "Rain threaded the telephone wires. I followed one clear umbrella past the shuttered stalls until its red lantern turned the corner.",
+  },
+  {
+    images: [
+      {
+        src: baseUrl("/assets/slipstream/shibuya-scramble.avif").toString(),
+        alt: "Pedestrians crossing the bright Shibuya Scramble Crossing at night.",
+      },
+      {
+        src: baseUrl("/assets/slipstream/shinjuku-crossing.avif").toString(),
+        alt: "A busy Shinjuku crossing surrounded by advertising screens.",
+      },
+    ],
+    chapter: "03 / The crossing",
+    heading: "Wait for green",
+    passage:
+      "The signal changed. A hundred strangers crossed at once while I stayed beneath the station clock, listening for the last train.",
+  },
+  {
+    images: [
+      {
+        src: baseUrl("/assets/slipstream/dotonbori-neon.avif").toString(),
+        alt: "A glowing sign above the Dotonbori canal after midnight.",
+      },
+      {
+        src: baseUrl("/assets/slipstream/shibuya-stream.avif").toString(),
+        alt: "Shibuya's crossing seen from above in the late-night glow.",
+      },
+    ],
+    chapter: "04 / The return",
+    heading: "Before first light",
+    passage:
+      "The last train was gone. From the empty cab, I counted lit windows until the river appeared again and dawn opened the far bank.",
+  },
+];
+---
+
+<section class="last-ferry" data-last-ferry>
+  <div class="last-ferry-shell">
+    <header class="last-ferry-heading">
+      <h1>The Last Ferry</h1>
+    </header>
+
+    <div
+      class="last-ferry-book"
+      data-ferry-book
+      role="region"
+      aria-label="The Last Ferry illustrated story"
+      aria-describedby="ferry-help"
+      tabindex="0"
+    >
+      <div class="last-ferry-spread" data-ferry-spread>
+        <figure class="last-ferry-picture" data-page-left>
+          <div class="last-ferry-photo-pair">
+            {spreads[0].images.map((photo) => (
+              <img src={photo.src} alt={photo.alt} draggable="false" />
+            ))}
+          </div>
+        </figure>
+        <article class="last-ferry-copy" data-page-right>
+          <p class="last-ferry-chapter">{spreads[0].chapter}</p>
+          <h2>{spreads[0].heading}</h2>
+          <p class="last-ferry-passage">{spreads[0].passage}</p>
+        </article>
+      </div>
+      <div class="last-ferry-turn" data-ferry-turn hidden aria-hidden="true">
+        <div class="last-ferry-strips" data-ferry-strips></div>
+      </div>
+    </div>
+
+    <p class="last-ferry-sr" id="ferry-help">
+      Turn the pages with the arrows, buttons, or a horizontal swipe.
+    </p>
+    <div class="last-ferry-controls" data-ferry-controls>
+      <button type="button" data-ferry-previous aria-label="Previous spread">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5m0 0 6 6m-6-6 6-6" />
+        </svg>
+        <span>Previous</span>
+      </button>
+      <p class="last-ferry-count" data-ferry-count aria-live="polite">
+        <span data-ferry-current>1</span>
+        <span aria-hidden="true"> / </span>
+        <span>{spreads.length}</span>
+        <span class="last-ferry-count-label">spreads</span>
+      </p>
+      <button type="button" data-ferry-next aria-label="Next spread">
+        <span>Next</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14m0 0-6-6m6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+    <script
+      type="application/json"
+      data-ferry-spreads
+      set:html={JSON.stringify(spreads).replace(/</g, "\\u003c")}
+    />
+  </div>
+</section>
+
+<style is:global>
+  :root:has([data-last-ferry]),
+  body:has([data-last-ferry]) {
+    background: #171715;
+    overflow-x: clip;
+  }
+
+  .last-ferry {
+    min-height: 100vh;
+    padding: clamp(2.5rem, 7vh, 5.5rem) clamp(1rem, 4vw, 3.5rem) 2rem;
+    color: #f2eee5;
+    background: #171715;
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  .last-ferry-shell {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+  }
+
+  .last-ferry-heading {
+    margin: 0 auto clamp(1.5rem, 4vh, 2.5rem);
+    text-align: center;
+  }
+
+  .last-ferry-book::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 49.15%,
+      rgba(58, 50, 37, 0.04) 49.7%,
+      rgba(58, 50, 37, 0.22) 50%,
+      rgba(255, 255, 255, 0.5) 50.14%,
+      rgba(58, 50, 37, 0.12) 50.35%,
+      transparent 51%
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .last-ferry-heading h1 {
+    color: #eee7d8;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: clamp(2.15rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .last-ferry-book {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    perspective: 1800px;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .last-ferry-book:focus-visible {
+    outline: 2px solid #c1b59d;
+    outline-offset: 8px;
+  }
+
+  .last-ferry-spread {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: clamp(420px, 52vw, 640px);
+    overflow: hidden;
+    background: #e9e3d6;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  }
+
+  .last-ferry-picture,
+  .last-ferry-copy {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #e9e3d6;
+  }
+
+  .last-ferry-picture {
+    padding: clamp(0.7rem, 1.4vw, 1.25rem);
+  }
+
+  .last-ferry-picture::after {
+    position: absolute;
+    inset: clamp(0.7rem, 1.4vw, 1.25rem);
+    border: 1px solid rgba(80, 67, 48, 0.15);
+    content: "";
+    pointer-events: none;
+  }
+
+  .last-ferry-picture img {
+    display: block;
+    width: calc((100% - 0.55rem) / 2);
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .last-ferry-photo-pair {
+    display: flex;
+    gap: 0.55rem;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .last-ferry-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 6vw, 5.25rem);
+    color: #292720;
+  }
+
+  .last-ferry-chapter {
+    margin-bottom: clamp(2.3rem, 6vw, 5rem);
+    color: #837862;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .last-ferry-copy h2 {
+    max-width: 10ch;
+    margin-bottom: 1.3rem;
+    color: #292720;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: clamp(2rem, 4.1vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .last-ferry-passage {
+    max-width: 34ch;
+    color: #514c40;
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.8;
+  }
+
+  .last-ferry-turn {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    transform-style: preserve-3d;
+  }
+
+  .last-ferry-turn[hidden] {
+    display: none;
+  }
+
+  .last-ferry-turn[data-direction="next"] {
+    left: 50%;
+  }
+
+  .last-ferry-turn[data-direction="previous"] {
+    right: 50%;
+  }
+
+  .last-ferry-strips {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .last-ferry-strip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(100% / 24);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .last-ferry-strip[data-direction="previous"] {
+    transform-origin: right center;
+  }
+
+  .last-ferry-strip[data-direction="next"] {
+    transform-origin: left center;
+  }
+
+  .last-ferry-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .last-ferry-face::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(20, 19, 17, var(--shade, 0.08)),
+      transparent 58%,
+      rgba(255, 255, 255, var(--gloss, 0))
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .last-ferry-face-back {
+    transform: rotateY(180deg);
+  }
+
+  .last-ferry-face-content {
+    position: absolute;
+    top: 0;
+    width: 2400%;
+    height: 100%;
+    overflow: hidden;
+    background: #e9e3d6;
+  }
+
+  .last-ferry-face-content > .last-ferry-picture,
+  .last-ferry-face-content > .last-ferry-copy {
+    width: 100%;
+  }
+
+  .last-ferry-face-content > .last-ferry-picture {
+    padding: clamp(0.7rem, 1.4vw, 1.25rem);
+  }
+
+  .last-ferry-face-content > .last-ferry-copy {
+    padding: clamp(2rem, 6vw, 5.25rem);
+  }
+
+  .last-ferry-face-content > .last-ferry-picture img {
+    width: calc((100% - 0.55rem) / 2);
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .last-ferry-mobile-spread {
+    display: none;
+  }
+
+  .last-ferry-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 22rem;
+    margin: 1.2rem auto 0;
+  }
+
+  .last-ferry-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.2rem;
+    color: #e9e3d6;
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .last-ferry-controls button:focus-visible {
+    outline: 2px solid #c1b59d;
+    outline-offset: 3px;
+  }
+
+  .last-ferry-controls button:disabled {
+    color: #77746d;
+    cursor: default;
+  }
+
+  .last-ferry-controls svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .last-ferry-count {
+    display: flex;
+    gap: 0.25rem;
+    color: #e9e3d6;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .last-ferry-count-label {
+    margin-left: 0.2rem;
+    color: #b2aa97;
+  }
+
+  @media (max-width: 650px) {
+    .last-ferry {
+      padding: 2.75rem 1rem 1.5rem;
+    }
+
+    .last-ferry-heading {
+      margin-bottom: 1.4rem;
+    }
+
+    .last-ferry-spread {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
+    }
+
+    .last-ferry-picture {
+      flex: none;
+      height: min(42svh, 330px);
+      min-height: 220px;
+    }
+
+    .last-ferry-copy {
+      flex: 1;
+      min-height: 290px;
+      padding: 1.5rem 1.65rem 2rem;
+    }
+
+    .last-ferry-chapter {
+      margin-bottom: 1.6rem;
+    }
+
+    .last-ferry-copy h2 {
+      margin-bottom: 0.9rem;
+      font-size: clamp(2rem, 9vw, 2.75rem);
+    }
+
+    .last-ferry-passage {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .last-ferry-turn {
+      perspective: 1200px;
+    }
+
+    .last-ferry-turn[data-direction="next"],
+    .last-ferry-turn[data-direction="previous"] {
+      left: 0;
+      right: 0;
+    }
+
+    .last-ferry-book::after {
+      background: linear-gradient(
+        180deg,
+        transparent 52%,
+        rgba(58, 50, 37, 0.04) 52.3%,
+        rgba(58, 50, 37, 0.2) 53%,
+        rgba(255, 255, 255, 0.48) 53.2%,
+        rgba(58, 50, 37, 0.12) 53.5%,
+        transparent 54%
+      );
+    }
+
+    .last-ferry-face-content {
+      display: none;
+    }
+
+    .last-ferry-face-content[data-mobile="true"] {
+      display: block;
+      left: calc(var(--slice-index, 0) * -100%);
+      width: 2400%;
+      transform-origin: center;
+    }
+
+    .last-ferry-mobile-spread {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .last-ferry-mobile-spread .last-ferry-picture {
+      height: 42%;
+      min-height: 0;
+      padding: 0.65rem 0.65rem 0;
+    }
+
+    .last-ferry-mobile-spread .last-ferry-picture::after {
+      inset: 0.65rem 0.65rem 0;
+    }
+
+    .last-ferry-mobile-spread .last-ferry-copy {
+      min-height: 0;
+      padding: 1rem 1.35rem;
+    }
+
+    .last-ferry-mobile-spread .last-ferry-chapter {
+      margin-bottom: 0.9rem;
+      font-size: 0.57rem;
+    }
+
+    .last-ferry-mobile-spread .last-ferry-copy h2 {
+      margin-bottom: 0.45rem;
+      font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+
+    .last-ferry-mobile-spread .last-ferry-passage {
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .last-ferry-strip {
+      will-change: auto;
+    }
+  }
+
+  .last-ferry-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+
+<script>
+  import { mountLastFerry } from "./mount";
+
+  let cleanup: (() => void) | null = null;
+
+  const boot = () => {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-last-ferry]");
+    if (!root) return;
+    cleanup = mountLastFerry(root)?.destroy ?? null;
+  };
+
+  document.addEventListener(
+    "astro:before-swap",
+    () => {
+      cleanup?.();
+      cleanup = null;
+    },
+    { once: true },
+  );
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+</script>
