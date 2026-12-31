@@ -1,7 +1,6 @@
 # build output
 dist/
 .opencode/
-AGENTS.md
 
 
 # generated types
@@ -31,4 +30,3 @@ pnpm-lock.yaml
 .vscode/
 # test artifacts
 test-results/
-.screenshot/
